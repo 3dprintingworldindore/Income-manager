@@ -1,0 +1,675 @@
+Index.html
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Printing Indore — Executive Financial Suite</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#050608',
+            carbon: '#0B0D12',
+            slateCard: '#10131C',
+          },
+          boxShadow: {
+            glass: '0 24px 60px -15px rgba(0, 0, 0, 0.75), inset 0 1px 0 0 rgba(255, 255, 255, 0.08)',
+            heroProfit: '0 24px 60px -12px rgba(16, 185, 129, 0.16), inset 0 1px 0 0 rgba(52, 211, 153, 0.22)',
+            heroLoss: '0 24px 60px -12px rgba(244, 63, 94, 0.16), inset 0 1px 0 0 rgba(251, 113, 133, 0.22)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+    body {
+      background-color: #050608;
+      color: #F8FAFC;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+    }
+    .font-mono-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 65% 45% at 15% -5%, rgba(99, 102, 241, 0.11), transparent 70%),
+        radial-gradient(ellipse 55% 40% at 85% 5%, rgba(16, 185, 129, 0.08), transparent 70%),
+        radial-gradient(ellipse 50% 45% at 50% 100%, rgba(139, 92, 246, 0.06), transparent 75%);
+    }
+    .luxury-card {
+      background: linear-gradient(180deg, rgba(20, 24, 36, 0.86) 0%, rgba(11, 13, 18, 0.94) 100%);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.075);
+      box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.7), inset 0 1px 0 0 rgba(255, 255, 255, 0.07);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .luxury-card:hover {
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+    .frosted-receipt {
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.055) 0%, rgba(15, 18, 28, 0.78) 100%);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.8), inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+    }
+    .dark-input {
+      background: rgba(5, 6, 8, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      color: #F8FAFC;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    }
+    .dark-input::placeholder {
+      color: #64748B;
+    }
+    .dark-input:focus {
+      outline: none;
+      background: rgba(8, 10, 15, 0.95);
+      border-color: rgba(129, 140, 248, 0.65);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.16);
+    }
+    .seg-active {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.26), rgba(139, 92, 246, 0.22));
+      color: #FFFFFF;
+      border-color: rgba(129, 140, 248, 0.5);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.16), 0 4px 14px -4px rgba(99, 102, 241, 0.35);
+    }
+    .seg-idle {
+      background: rgba(255, 255, 255, 0.025);
+      color: #94A3B8;
+      border-color: rgba(255, 255, 255, 0.065);
+    }
+    .seg-idle:hover {
+      background: rgba(255, 255, 255, 0.06);
+      color: #E2E8F0;
+    }
+    .pill-active {
+      background: #F8FAFC;
+      color: #050608;
+      box-shadow: 0 6px 20px -4px rgba(255, 255, 255, 0.28);
+    }
+    .pill-idle {
+      background: rgba(255, 255, 255, 0.03);
+      color: #94A3B8;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .pill-idle:hover {
+      background: rgba(255, 255, 255, 0.07);
+      color: #F8FAFC;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.02);
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 9999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+    @media print {
+      body * {
+        visibility: hidden !important;
+      }
+      #invoiceModal, #invoiceModal * {
+        visibility: visible !important;
+      }
+      #invoiceModal {
+        position: fixed !important;
+        inset: 0 !important;
+        background: #FFFFFF !important;
+        padding: 0 !important;
+        overflow: visible !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #printableInvoice {
+        box-shadow: none !important;
+        border: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 16px !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
+  <div class="ambient-bg"></div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-[60] transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="flex items-center gap-2.5 bg-slate-900/95 backdrop-blur-xl text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-2xl shadow-2xl border border-white/15">
+      <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]"></span>
+      <span id="toastMsg">Saved</span>
+    </div>
+  </div>
+
+  <!-- Top Luxury Navigation Bar -->
+  <header class="sticky top-0 z-30 border-b border-white/[0.07] bg-[#050608]/80 backdrop-blur-2xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[68px] flex items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="relative w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 via-violet-500 to-emerald-400 p-[1px] shadow-lg shadow-indigo-500/20 shrink-0">
+          <div class="w-full h-full rounded-[11px] bg-[#0B0D12] flex items-center justify-center">
+            <svg class="w-5 h-5 text-indigo-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9"/>
+            </svg>
+          </div>
+        </div>
+        <div class="truncate">
+          <div class="flex items-center gap-2">
+            <h1 class="text-sm sm:text-base font-bold tracking-tight text-white truncate">3D Printing Indore</h1>
+            <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-indigo-500/15 text-indigo-300 border border-indigo-400/25">
+              Executive P&amp;L
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-400 truncate">Prints, Model Sales, Customer Ledger &amp; Optional GST</p>
+        </div>
+      </div>
+
+      <!-- Period Selector + Actions -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <div class="hidden xl:flex items-center gap-1 p-1 rounded-xl bg-white/[0.03] border border-white/[0.07]">
+          <button type="button" id="quickThisMonth" onclick="selectQuickPeriod('this_month')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium transition pill-idle">This Month</button>
+          <button type="button" id="quickLastMonth" onclick="selectQuickPeriod('last_month')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium transition pill-idle">Last Month</button>
+          <button type="button" id="quickAllTime" onclick="selectQuickPeriod('all')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium transition pill-active">All Time</button>
+        </div>
+
+        <div class="relative">
+          <select id="monthFilter" onchange="handleMonthDropdownChange()" aria-label="Select Month"
+            class="dark-input appearance-none rounded-xl pl-3.5 pr-8 py-2 text-xs sm:text-sm font-medium cursor-pointer">
+            <option value="all">All Months</option>
+          </select>
+          <svg class="w-4 h-4 text-slate-400 pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </div>
+
+        <button type="button" onclick="exportCSV()"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white/[0.04] hover:bg-white/[0.09] text-slate-200 border border-white/[0.09] transition cursor-pointer">
+          <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+          </svg>
+          <span class="hidden sm:inline">Export CSV</span>
+        </button>
+
+        <button type="button" onclick="clearAllData()" title="Clear All Records"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 border border-rose-500/20 transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+          </svg>
+          <span class="hidden md:inline">Clear</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+
+    <!-- Period Context Bar -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <h2 id="periodHeading" class="text-xl sm:text-2xl font-bold tracking-tight text-white">All-Time Financial Overview</h2>
+          <span id="periodBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white/[0.06] text-slate-300 border border-white/[0.08]">
+            0 entries
+          </span>
+        </div>
+        <p id="periodSubtext" class="text-xs sm:text-sm text-slate-400 mt-0.5">
+          Clean empty ledger ready — add a 3D print order, model sale, or expense below.
+        </p>
+      </div>
+
+      <!-- Mobile Quick Period Pills -->
+      <div class="flex xl:hidden items-center gap-1.5 self-start sm:self-auto">
+        <button type="button" onclick="selectQuickPeriod('this_month')" class="px-3 py-1.5 rounded-xl text-xs font-medium transition pill-idle">This Month</button>
+        <button type="button" onclick="selectQuickPeriod('last_month')" class="px-3 py-1.5 rounded-xl text-xs font-medium transition pill-idle">Last Month</button>
+        <button type="button" onclick="selectQuickPeriod('all')" class="px-3 py-1.5 rounded-xl text-xs font-medium transition pill-active">All Time</button>
+      </div>
+    </div>
+
+    <!-- Executive KPI Bento Grid (5 Cards) -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+      <!-- Card 1: Base Revenue -->
+      <div class="luxury-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Base Revenue</span>
+          <span class="w-7 h-7 rounded-lg bg-sky-500/10 border border-sky-400/20 flex items-center justify-center text-sky-400">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </span>
+        </div>
+        <div class="my-3">
+          <div id="kpiRevenue" class="font-mono-num text-xl sm:text-2xl font-bold tracking-tight text-white">₹0.00</div>
+          <p id="kpiGrossBilled" class="text-[11px] text-slate-400 mt-1 font-mono-num">Gross: ₹0.00</p>
+        </div>
+        <div class="pt-2.5 border-t border-white/[0.06] flex items-center justify-between text-[11px]">
+          <span class="text-slate-400">Entries</span>
+          <span id="kpiOrderCount" class="font-mono-num font-semibold text-sky-300">0</span>
+        </div>
+      </div>
+
+      <!-- Card 2: Material & Work Cost -->
+      <div class="luxury-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Total Cost</span>
+          <span class="w-7 h-7 rounded-lg bg-amber-500/10 border border-amber-400/20 flex items-center justify-center text-amber-400">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+            </svg>
+          </span>
+        </div>
+        <div class="my-3">
+          <div id="kpiCost" class="font-mono-num text-xl sm:text-2xl font-bold tracking-tight text-white">₹0.00</div>
+          <p id="kpiCostRatioText" class="text-[11px] text-slate-400 mt-1 font-mono-num">0.0% of revenue</p>
+        </div>
+        <div class="pt-2.5 border-t border-white/[0.06]">
+          <div class="w-full h-1.5 rounded-full bg-white/[0.06] overflow-hidden">
+            <div id="kpiCostBar" class="h-full rounded-full bg-gradient-to-r from-amber-400 to-orange-500 transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: Hero Net Profit / Loss -->
+      <div id="heroProfitCard" class="luxury-card shadow-heroProfit rounded-2xl p-4 sm:p-5 flex flex-col justify-between relative overflow-hidden">
+        <div class="flex items-center justify-between gap-1">
+          <span id="kpiProfitLabel" class="text-[11px] font-semibold uppercase tracking-wider text-emerald-300">Net Profit</span>
+          <span id="kpiMarginBadge" class="font-mono-num text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/25">
+            0.0%
+          </span>
+        </div>
+        <div class="my-3">
+          <div id="kpiNetProfit" class="font-mono-num text-xl sm:text-2xl font-extrabold tracking-tight text-emerald-400">₹0.00</div>
+          <div id="kpiPrevDelta" class="text-[11px] text-slate-400 mt-1 font-mono-num truncate">All-time view</div>
+        </div>
+        <div class="pt-2.5 border-t border-white/[0.07] flex items-center justify-between text-[11px]">
+          <span class="text-slate-400">Status</span>
+          <span id="kpiStatusText" class="font-semibold text-emerald-300">Ready</span>
+        </div>
+      </div>
+
+      <!-- Card 4: Model Sale Profit (Dedicated) -->
+      <div class="luxury-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between border-indigo-400/20">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-indigo-300">Model Sale Profit</span>
+          <span class="w-7 h-7 rounded-lg bg-indigo-500/15 border border-indigo-400/25 flex items-center justify-center text-indigo-300">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+            </svg>
+          </span>
+        </div>
+        <div class="my-3">
+          <div id="kpiModelProfit" class="font-mono-num text-xl sm:text-2xl font-bold tracking-tight text-indigo-300">₹0.00</div>
+          <p id="kpiModelRevText" class="text-[11px] text-slate-400 mt-1 font-mono-num">Rev: ₹0.00</p>
+        </div>
+        <div class="pt-2.5 border-t border-white/[0.06] flex items-center justify-between text-[11px]">
+          <span class="text-slate-400">Model Sales</span>
+          <span id="kpiModelCount" class="font-mono-num font-semibold text-indigo-300">0 sold</span>
+        </div>
+      </div>
+
+      <!-- Card 5: GST Liability (Optional) -->
+      <div class="luxury-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">GST Collected</span>
+          <span class="w-7 h-7 rounded-lg bg-violet-500/10 border border-violet-400/20 flex items-center justify-center text-violet-400">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z"/>
+            </svg>
+          </span>
+        </div>
+        <div class="my-3">
+          <div id="kpiGstTotal" class="font-mono-num text-xl sm:text-2xl font-bold tracking-tight text-white">₹0.00</div>
+          <p id="kpiGstSplit" class="text-[11px] text-slate-400 mt-1 font-mono-num truncate">CGST ₹0 • SGST ₹0</p>
+        </div>
+        <div class="pt-2.5 border-t border-white/[0.06] flex items-center justify-between text-[11px]">
+          <span class="text-slate-400">GST Billing</span>
+          <span class="font-medium text-violet-300">Optional</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Entry Studio + Live Frosted Receipt -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Left 7 Cols: Entry Form -->
+      <div class="lg:col-span-7 luxury-card rounded-2xl p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-white/[0.07]">
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-white">New Work / Model Sale / Expense Entry</h3>
+            <p class="text-xs text-slate-400">Track 3D prints, model design sales, customer names, and optional GST.</p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            Auto-Saved Locally
+          </span>
+        </div>
+
+        <form id="entryForm" onsubmit="addEntry(event)" class="space-y-4">
+          <!-- Category Selector Pills -->
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Category</label>
+            <input type="hidden" id="workCategory" value="3D Print Order" />
+            <div id="categoryPills" class="flex flex-wrap gap-2">
+              <button type="button" data-cat="3D Print Order" onclick="setCategory(this)" class="cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition seg-active cursor-pointer">3D Print Order</button>
+              <button type="button" data-cat="Model Sale" onclick="setCategory(this)" class="cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition seg-idle cursor-pointer">Model Sale</button>
+              <button type="button" data-cat="Custom Modeling" onclick="setCategory(this)" class="cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition seg-idle cursor-pointer">Custom Modeling</button>
+              <button type="button" data-cat="Filament / Resin" onclick="setCategory(this)" class="cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition seg-idle cursor-pointer">Filament / Resin</button>
+              <button type="button" data-cat="Machine / Parts" onclick="setCategory(this)" class="cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition seg-idle cursor-pointer">Machine / Parts</button>
+              <button type="button" data-cat="Other" onclick="setCategory(this)" class="cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition seg-idle cursor-pointer">Other</button>
+            </div>
+          </div>
+
+          <!-- Work Title & Date -->
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3.5">
+            <div class="sm:col-span-8">
+              <label class="block text-xs font-semibold text-slate-300 mb-1.5">Work / Order / Expense Title *</label>
+              <input type="text" id="workTitle" required placeholder="e.g., STL Model Sale or Custom Lithophane Lamp"
+                class="dark-input w-full rounded-xl px-3.5 py-2.5 text-sm" />
+            </div>
+            <div class="sm:col-span-4">
+              <label class="block text-xs font-semibold text-slate-300 mb-1.5">Date *</label>
+              <input type="date" id="workDate" required class="dark-input w-full rounded-xl px-3.5 py-2.5 text-sm font-mono-num" />
+            </div>
+          </div>
+
+          <!-- Model / Design Name (Highlighted for Model Sale / Custom Modeling, optional for any entry) -->
+          <div id="modelFieldWrapper" class="rounded-xl p-3.5 bg-indigo-500/[0.06] border border-indigo-400/20">
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="modelName" class="text-xs font-semibold text-indigo-200">
+                3D Model / Design Name <span id="modelHintTag" class="text-[10px] font-normal text-indigo-300/80">(Optional — great for Model Sales)</span>
+              </label>
+            </div>
+            <input type="text" id="modelName" placeholder="e.g., Parametric Rose Heart Box STL / Cafe Tissue Stand CAD"
+              class="dark-input w-full rounded-xl px-3.5 py-2 text-sm" />
+          </div>
+
+          <!-- Customer / Client Name & WhatsApp Phone -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1.5">Customer / Client Name</label>
+              <input type="text" id="clientName" placeholder="e.g., Amit Verma"
+                class="dark-input w-full rounded-xl px-3.5 py-2.5 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1.5">WhatsApp Number</label>
+              <input type="tel" id="clientPhone" placeholder="e.g., 9827476738"
+                class="dark-input w-full rounded-xl px-3.5 py-2.5 text-sm font-mono-num" />
+            </div>
+          </div>
+
+          <!-- Amount Charged & Material/Work Cost -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1.5">Amount Charged (₹) *</label>
+              <div class="relative">
+                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 font-mono-num text-sm text-slate-400">₹</span>
+                <input type="number" id="amountCharged" step="0.01" min="0" required oninput="updateLiveReceipt()" placeholder="0.00"
+                  class="dark-input w-full rounded-xl pl-8 pr-3.5 py-2.5 text-sm font-mono-num font-semibold" />
+              </div>
+              <p class="text-[11px] text-slate-400 mt-1">Enter 0 for pure expense entry</p>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1.5">Material / Design Cost (₹) *</label>
+              <div class="relative">
+                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 font-mono-num text-sm text-slate-400">₹</span>
+                <input type="number" id="materialCost" step="0.01" min="0" required oninput="updateLiveReceipt()" placeholder="0.00"
+                  class="dark-input w-full rounded-xl pl-8 pr-3.5 py-2.5 text-sm font-mono-num font-semibold" />
+              </div>
+              <p class="text-[11px] text-slate-400 mt-1">Filament, power, resin, or direct cost</p>
+            </div>
+          </div>
+
+          <!-- Optional GST Toggle & Controls -->
+          <div class="rounded-2xl p-4 bg-white/[0.025] border border-white/[0.07] space-y-3.5">
+            <div class="flex items-center justify-between gap-3">
+              <div>
+                <div class="text-xs font-bold text-white flex items-center gap-2">
+                  <span>Include GST on This Entry</span>
+                  <span id="gstStatePill" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-white/10">
+                    OFF (Optional)
+                  </span>
+                </div>
+                <p class="text-[11px] text-slate-400 mt-0.5">Keep OFF for regular non-GST records; toggle ON to calculate CGST &amp; SGST.</p>
+              </div>
+
+              <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                <input type="checkbox" id="gstEnabled" onchange="toggleGstSection()" class="sr-only peer" />
+                <div class="w-11 h-6 bg-slate-700/80 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-500"></div>
+              </label>
+            </div>
+
+            <div id="gstControlsPanel" class="hidden pt-3 border-t border-white/[0.07] grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">GST Pricing Mode</label>
+                <input type="hidden" id="gstMode" value="exclusive" />
+                <div class="grid grid-cols-2 gap-1.5">
+                  <button type="button" data-mode="exclusive" onclick="setGstMode(this)" class="gst-mode-btn py-2 px-2.5 rounded-xl text-xs font-semibold border transition seg-active cursor-pointer">
+                    Exclusive (+GST)
+                  </button>
+                  <button type="button" data-mode="inclusive" onclick="setGstMode(this)" class="gst-mode-btn py-2 px-2.5 rounded-xl text-xs font-semibold border transition seg-idle cursor-pointer">
+                    Inclusive (In Amt)
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">GST Slab</label>
+                <input type="hidden" id="gstRate" value="18" />
+                <div class="grid grid-cols-4 gap-1.5">
+                  <button type="button" data-rate="0" onclick="setGstRate(this)" class="gst-rate-btn py-2 rounded-xl text-xs font-mono-num font-semibold border transition seg-idle cursor-pointer">0%</button>
+                  <button type="button" data-rate="5" onclick="setGstRate(this)" class="gst-rate-btn py-2 rounded-xl text-xs font-mono-num font-semibold border transition seg-idle cursor-pointer">5%</button>
+                  <button type="button" data-rate="12" onclick="setGstRate(this)" class="gst-rate-btn py-2 rounded-xl text-xs font-mono-num font-semibold border transition seg-idle cursor-pointer">12%</button>
+                  <button type="button" data-rate="18" onclick="setGstRate(this)" class="gst-rate-btn py-2 rounded-xl text-xs font-mono-num font-semibold border transition seg-active cursor-pointer">18%</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Notes -->
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Notes (Optional)</label>
+            <input type="text" id="workNotes" placeholder="e.g., STL + STEP files delivered, PLA+ Matte Black"
+              class="dark-input w-full rounded-xl px-3.5 py-2.5 text-sm" />
+          </div>
+
+          <!-- Submit Button -->
+          <div class="pt-1 flex flex-col sm:flex-row items-center gap-3">
+            <button type="submit"
+              class="w-full sm:flex-1 py-3 px-5 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-indigo-500 via-violet-500 to-indigo-600 hover:from-indigo-400 hover:to-violet-500 shadow-lg shadow-indigo-500/25 transition cursor-pointer flex items-center justify-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+              </svg>
+              <span>Save Record to Ledger</span>
+            </button>
+            <button type="button" onclick="resetForm()"
+              class="w-full sm:w-auto py-3 px-4 rounded-xl font-medium text-xs sm:text-sm text-slate-300 bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] transition cursor-pointer">
+              Reset Form
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Right 5 Cols: Live Frosted Receipt + Business Health -->
+      <div class="lg:col-span-5 space-y-5">
+        <!-- Live Calculation Receipt -->
+        <div class="frosted-receipt rounded-2xl p-5 sm:p-6">
+          <div class="flex items-center justify-between pb-3.5 border-b border-white/[0.09]">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-widest text-indigo-300">Live Preview</span>
+              <h3 class="text-base font-bold text-white">Entry Profit &amp; Billing Breakdown</h3>
+            </div>
+            <span id="previewGstBadge" class="text-[11px] font-mono-num font-semibold px-2.5 py-1 rounded-lg bg-white/[0.06] text-slate-300 border border-white/10">
+              GST OFF
+            </span>
+          </div>
+
+          <div class="py-4 space-y-2.5 text-xs sm:text-sm">
+            <div class="flex items-center justify-between">
+              <span class="text-slate-400">Base Revenue</span>
+              <span id="prevBaseRev" class="font-mono-num font-semibold text-white">₹0.00</span>
+            </div>
+
+            <div id="prevGstBreakdown" class="hidden space-y-2 pl-3 border-l border-indigo-400/30">
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-slate-400">CGST (<span id="prevCgstRate">9</span>%)</span>
+                <span id="prevCgstAmt" class="font-mono-num text-violet-300">₹0.00</span>
+              </div>
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-slate-400">SGST (<span id="prevSgstRate">9</span>%)</span>
+                <span id="prevSgstAmt" class="font-mono-num text-violet-300">₹0.00</span>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between">
+              <span class="text-slate-400">Total Billed Amount</span>
+              <span id="prevTotalBilled" class="font-mono-num font-semibold text-sky-300">₹0.00</span>
+            </div>
+
+            <div class="flex items-center justify-between">
+              <span class="text-slate-400">Material / Design Cost</span>
+              <span id="prevCost" class="font-mono-num font-medium text-amber-300">- ₹0.00</span>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-dashed border-white/[0.14] flex items-center justify-between">
+            <div>
+              <div id="prevProfitLabel" class="text-xs font-semibold uppercase tracking-wider text-emerald-300">Estimated Net Profit</div>
+              <div id="prevMarginText" class="text-[11px] font-mono-num text-slate-400 mt-0.5">0.0% margin</div>
+            </div>
+            <div id="prevNetProfit" class="font-mono-num text-2xl font-extrabold text-emerald-400">₹0.00</div>
+          </div>
+        </div>
+
+        <!-- Business Health Telemetry -->
+        <div class="luxury-card rounded-2xl p-5 space-y-3.5">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-300">Business Health Telemetry</h4>
+            <span class="text-[11px] text-slate-400">Live Metrics</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div class="p-3.5 rounded-xl bg-white/[0.025] border border-white/[0.06]">
+              <div class="text-[11px] text-slate-400">Avg. Order Value</div>
+              <div id="healthAvgOrder" class="font-mono-num text-base font-bold text-white mt-1">₹0.00</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white/[0.025] border border-white/[0.06]">
+              <div class="text-[11px] text-slate-400">Best Month</div>
+              <div id="healthBestMonth" class="font-mono-num text-sm font-bold text-emerald-300 mt-1 truncate">—</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dedicated Model Design Sales & Customer Profit Section -->
+    <section class="luxury-card rounded-2xl p-5 sm:p-6 border-indigo-400/20">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-white/[0.07]">
+        <div>
+          <div class="flex items-center gap-2">
+            <h3 class="text-base sm:text-lg font-bold text-white">Model Design Sales &amp; Customer Profit</h3>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-indigo-500/20 text-indigo-300 border border-indigo-400/30">
+              Model Sales
+            </span>
+          </div>
+          <p class="text-xs text-slate-400 mt-0.5">Dedicated view of model design sales, customer names, and profit per sale</p>
+        </div>
+        <div class="text-xs font-mono-num text-indigo-300">
+          Total Model Profit: <strong id="modelSectionTotalProfit" class="text-sm">₹0.00</strong>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto custom-scrollbar mt-4">
+        <table class="w-full text-left border-collapse min-w-[700px]">
+          <thead>
+            <tr class="border-b border-white/[0.08] text-[11px] font-bold uppercase tracking-wider text-slate-400">
+              <th class="py-2.5 px-3">Date</th>
+              <th class="py-2.5 px-3">Customer Name</th>
+              <th class="py-2.5 px-3">Model / Design</th>
+              <th class="py-2.5 px-3 text-right">Sale Amt</th>
+              <th class="py-2.5 px-3 text-right">Cost</th>
+              <th class="py-2.5 px-3 text-right">Model Profit</th>
+            </tr>
+          </thead>
+          <tbody id="modelSalesBody" class="divide-y divide-white/[0.05] text-xs sm:text-sm"></tbody>
+        </table>
+      </div>
+
+      <div id="modelSalesEmpty" class="py-8 text-center text-xs text-slate-400">
+        No Model Sale records in this period yet. Select <strong class="text-indigo-300">Model Sale</strong> in the form above to track model sales and customer names separately.
+      </div>
+    </section>
+
+    <!-- Analytics Section -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Monthly Profit & Revenue Trend -->
+      <div class="lg:col-span-8 luxury-card rounded-2xl p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-white">Month-over-Month Performance</h3>
+            <p class="text-xs text-slate-400">Base revenue, material cost, and net profit by month</p>
+          </div>
+          <div class="flex items-center gap-3 text-[11px] font-medium">
+            <span class="flex items-center gap-1.5 text-sky-300"><span class="w-2.5 h-2.5 rounded-sm bg-sky-400"></span>Revenue</span>
+            <span class="flex items-center gap-1.5 text-amber-300"><span class="w-2.5 h-2.5 rounded-sm bg-amber-400"></span>Cost</span>
+            <span class="flex items-center gap-1.5 text-emerald-300"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>Net Profit</span>
+          </div>
+        </div>
+        <div class="h-64 sm:h-72 relative">
+          <canvas id="trendChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Category Breakdown -->
+      <div class="lg:col-span-4 luxury-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
+        <div>
+          <h3 class="text-base sm:text-lg font-bold text-white">Revenue by Category</h3>
+          <p class="text-xs text-slate-400 mb-4">Distribution across prints, model sales &amp; expenses</p>
+        </div>
+        <div class="h-52 relative flex items-center justify-center">
+          <canvas id="categoryChart"></canvas>
+        </div>
+        <div id="categoryLegend" class="mt-4 space-y-1.5 text-xs max-h-28 overflow-y-auto custom-scrollbar"></div>
+      </div>
+    </section>
+
+    <!-- Full Ledger Table -->
+    <section class="luxury-card rounded-2xl p-5 sm:p-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-white/[0.07]">
+        <div>
+          <h3 class="text-base sm:text-lg font-bold text-white">Work &amp; Expense Ledger</h3>
+          <p class="text-xs text-slate-400">Click WhatsApp to message customer or Invoice to generate printable A4 bill</p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+          <div class="relative">
+            <input type="text" id="searchQuery" oninput="renderAll()" placeho
+
