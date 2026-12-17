@@ -1,4 +1,3 @@
-Index.html
 <!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
@@ -191,16 +190,16 @@ Index.html
               Executive P&amp;L
             </span>
           </div>
-          <p class="text-[11px] text-slate-400 truncate">Prints, Model Sales, Customer Ledger &amp; Optional GST</p>
+          <p class="text-[11px] text-slate-400 truncate">@3d_printing_indore • +919827476738 • Prints &amp; Model Sales</p>
         </div>
       </div>
 
       <!-- Period Selector + Actions -->
       <div class="flex items-center gap-2 sm:gap-2.5">
         <div class="hidden xl:flex items-center gap-1 p-1 rounded-xl bg-white/[0.03] border border-white/[0.07]">
-          <button type="button" id="quickThisMonth" onclick="selectQuickPeriod('this_month')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium transition pill-idle">This Month</button>
-          <button type="button" id="quickLastMonth" onclick="selectQuickPeriod('last_month')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium transition pill-idle">Last Month</button>
-          <button type="button" id="quickAllTime" onclick="selectQuickPeriod('all')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium transition pill-active">All Time</button>
+          <button type="button" id="quickThisMonth" onclick="selectQuickPeriod('this_month')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium transition pill-idle cursor-pointer">This Month</button>
+          <button type="button" id="quickLastMonth" onclick="selectQuickPeriod('last_month')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium transition pill-idle cursor-pointer">Last Month</button>
+          <button type="button" id="quickAllTime" onclick="selectQuickPeriod('all')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium transition pill-active cursor-pointer">All Time</button>
         </div>
 
         <div class="relative">
@@ -250,9 +249,9 @@ Index.html
 
       <!-- Mobile Quick Period Pills -->
       <div class="flex xl:hidden items-center gap-1.5 self-start sm:self-auto">
-        <button type="button" onclick="selectQuickPeriod('this_month')" class="px-3 py-1.5 rounded-xl text-xs font-medium transition pill-idle">This Month</button>
-        <button type="button" onclick="selectQuickPeriod('last_month')" class="px-3 py-1.5 rounded-xl text-xs font-medium transition pill-idle">Last Month</button>
-        <button type="button" onclick="selectQuickPeriod('all')" class="px-3 py-1.5 rounded-xl text-xs font-medium transition pill-active">All Time</button>
+        <button type="button" onclick="selectQuickPeriod('this_month')" class="px-3 py-1.5 rounded-xl text-xs font-medium transition pill-idle cursor-pointer">This Month</button>
+        <button type="button" onclick="selectQuickPeriod('last_month')" class="px-3 py-1.5 rounded-xl text-xs font-medium transition pill-idle cursor-pointer">Last Month</button>
+        <button type="button" onclick="selectQuickPeriod('all')" class="px-3 py-1.5 rounded-xl text-xs font-medium transition pill-active cursor-pointer">All Time</button>
       </div>
     </div>
 
@@ -349,7 +348,7 @@ Index.html
         </div>
         <div class="my-3">
           <div id="kpiGstTotal" class="font-mono-num text-xl sm:text-2xl font-bold tracking-tight text-white">₹0.00</div>
-          <p id="kpiGstSplit" class="text-[11px] text-slate-400 mt-1 font-mono-num truncate">CGST ₹0 • SGST ₹0</p>
+          <p id="kpiGstSplit" class="text-[11px] text-slate-400 mt-1 font-mono-num truncate">CGST ₹0.00 • SGST ₹0.00</p>
         </div>
         <div class="pt-2.5 border-t border-white/[0.06] flex items-center justify-between text-[11px]">
           <span class="text-slate-400">GST Billing</span>
@@ -391,17 +390,17 @@ Index.html
           <!-- Work Title & Date -->
           <div class="grid grid-cols-1 sm:grid-cols-12 gap-3.5">
             <div class="sm:col-span-8">
-              <label class="block text-xs font-semibold text-slate-300 mb-1.5">Work / Order / Expense Title *</label>
+              <label for="workTitle" class="block text-xs font-semibold text-slate-300 mb-1.5">Work / Order / Expense Title *</label>
               <input type="text" id="workTitle" required placeholder="e.g., STL Model Sale or Custom Lithophane Lamp"
                 class="dark-input w-full rounded-xl px-3.5 py-2.5 text-sm" />
             </div>
             <div class="sm:col-span-4">
-              <label class="block text-xs font-semibold text-slate-300 mb-1.5">Date *</label>
+              <label for="workDate" class="block text-xs font-semibold text-slate-300 mb-1.5">Date (Auto-Filled) *</label>
               <input type="date" id="workDate" required class="dark-input w-full rounded-xl px-3.5 py-2.5 text-sm font-mono-num" />
             </div>
           </div>
 
-          <!-- Model / Design Name (Highlighted for Model Sale / Custom Modeling, optional for any entry) -->
+          <!-- Model / Design Name -->
           <div id="modelFieldWrapper" class="rounded-xl p-3.5 bg-indigo-500/[0.06] border border-indigo-400/20">
             <div class="flex items-center justify-between mb-1.5">
               <label for="modelName" class="text-xs font-semibold text-indigo-200">
@@ -415,12 +414,12 @@ Index.html
           <!-- Customer / Client Name & WhatsApp Phone -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1.5">Customer / Client Name</label>
+              <label for="clientName" class="block text-xs font-semibold text-slate-300 mb-1.5">Customer / Client Name</label>
               <input type="text" id="clientName" placeholder="e.g., Amit Verma"
                 class="dark-input w-full rounded-xl px-3.5 py-2.5 text-sm" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1.5">WhatsApp Number</label>
+              <label for="clientPhone" class="block text-xs font-semibold text-slate-300 mb-1.5">WhatsApp Number</label>
               <input type="tel" id="clientPhone" placeholder="e.g., 9827476738"
                 class="dark-input w-full rounded-xl px-3.5 py-2.5 text-sm font-mono-num" />
             </div>
@@ -429,7 +428,7 @@ Index.html
           <!-- Amount Charged & Material/Work Cost -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1.5">Amount Charged (₹) *</label>
+              <label for="amountCharged" class="block text-xs font-semibold text-slate-300 mb-1.5">Amount Charged (₹) *</label>
               <div class="relative">
                 <span class="absolute left-3.5 top-1/2 -translate-y-1/2 font-mono-num text-sm text-slate-400">₹</span>
                 <input type="number" id="amountCharged" step="0.01" min="0" required oninput="updateLiveReceipt()" placeholder="0.00"
@@ -438,7 +437,7 @@ Index.html
               <p class="text-[11px] text-slate-400 mt-1">Enter 0 for pure expense entry</p>
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1.5">Material / Design Cost (₹) *</label>
+              <label for="materialCost" class="block text-xs font-semibold text-slate-300 mb-1.5">Material / Design Cost (₹) *</label>
               <div class="relative">
                 <span class="absolute left-3.5 top-1/2 -translate-y-1/2 font-mono-num text-sm text-slate-400">₹</span>
                 <input type="number" id="materialCost" step="0.01" min="0" required oninput="updateLiveReceipt()" placeholder="0.00"
@@ -496,7 +495,7 @@ Index.html
 
           <!-- Notes -->
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Notes (Optional)</label>
+            <label for="workNotes" class="block text-xs font-semibold text-slate-300 mb-1.5">Notes (Optional)</label>
             <input type="text" id="workNotes" placeholder="e.g., STL + STEP files delivered, PLA+ Matte Black"
               class="dark-input w-full rounded-xl px-3.5 py-2.5 text-sm" />
           </div>
@@ -671,5 +670,923 @@ Index.html
 
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
           <div class="relative">
-            <input type="text" id="searchQuery" oninput="renderAll()" placeho
+            <input type="text" id="searchQuery" oninput="renderAll()" placeholder="Search title, model, client..."
+              class="dark-input w-full sm:w-56 rounded-xl pl-9 pr-3.5 py-2 text-xs sm:text-sm" />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"/>
+            </svg>
+          </div>
 
+          <select id="categoryFilter" onchange="renderAll()" aria-label="Filter by Category"
+            class="dark-input rounded-xl px-3.5 py-2 text-xs sm:text-sm font-medium cursor-pointer">
+            <option value="all">All Categories</option>
+            <option value="3D Print Order">3D Print Order</option>
+            <option value="Model Sale">Model Sale</option>
+            <option value="Custom Modeling">Custom Modeling</option>
+            <option value="Filament / Resin">Filament / Resin</option>
+            <option value="Machine / Parts">Machine / Parts</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto custom-scrollbar mt-4">
+        <table class="w-full text-left border-collapse min-w-[880px]">
+          <thead>
+            <tr class="border-b border-white/[0.08] text-[11px] font-bold uppercase tracking-wider text-slate-400">
+              <th class="py-2.5 px-3">Date</th>
+              <th class="py-2.5 px-3">Category</th>
+              <th class="py-2.5 px-3">Work / Model</th>
+              <th class="py-2.5 px-3">Customer</th>
+              <th class="py-2.5 px-3 text-right">Base Rev</th>
+              <th class="py-2.5 px-3 text-right">GST</th>
+              <th class="py-2.5 px-3 text-right">Cost</th>
+              <th class="py-2.5 px-3 text-right">Net P&amp;L</th>
+              <th class="py-2.5 px-3 text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="ledgerBody" class="divide-y divide-white/[0.05] text-xs sm:text-sm"></tbody>
+        </table>
+      </div>
+
+      <div id="ledgerEmpty" class="py-10 text-center text-xs sm:text-sm text-slate-400">
+        No matching records found. Add your first entry above to get started.
+      </div>
+    </section>
+  </main>
+
+  <!-- Printable A4 Invoice Modal -->
+  <div id="invoiceModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4 overflow-y-auto">
+    <div id="printableInvoice" class="bg-white text-slate-900 rounded-2xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl my-auto">
+      <div class="flex items-start justify-between gap-4 pb-5 border-b border-slate-200">
+        <div>
+          <h2 class="text-xl font-extrabold tracking-tight text-slate-900">3D Printing Indore</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Custom 3D Printing • 3D Modeling &amp; STL Sales • Indore, MP</p>
+          <p class="text-xs font-mono-num text-slate-500 mt-0.5">Contact: +919827476738 • Instagram: @3d_printing_indore</p>
+        </div>
+        <div class="text-right">
+          <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-slate-100 text-slate-700">Invoice / Slip</span>
+          <p id="invDate" class="text-xs font-mono-num text-slate-600 mt-1.5">—</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 py-4 border-b border-slate-200 text-xs">
+        <div>
+          <div class="font-bold uppercase tracking-wider text-slate-400 text-[10px]">Billed To</div>
+          <div id="invCustomer" class="font-semibold text-slate-800 text-sm mt-0.5">Walk-in Customer</div>
+          <div id="invPhone" class="font-mono-num text-slate-500 mt-0.5"></div>
+        </div>
+        <div class="sm:text-right">
+          <div class="font-bold uppercase tracking-wider text-slate-400 text-[10px]">Category</div>
+          <div id="invCategory" class="font-semibold text-slate-800 text-sm mt-0.5">—</div>
+          <div id="invId" class="font-mono-num text-slate-400 mt-0.5"></div>
+        </div>
+      </div>
+
+      <div class="py-5">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="border-b border-slate-200 text-[11px] font-bold uppercase text-slate-500">
+              <th class="py-2">Description</th>
+              <th class="py-2 text-right">Amount</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            <tr>
+              <td class="py-3">
+                <div id="invTitle" class="font-semibold text-slate-900">—</div>
+                <div id="invModel" class="text-xs text-indigo-700 mt-0.5"></div>
+                <div id="invNotes" class="text-xs text-slate-500 mt-0.5"></div>
+              </td>
+              <td id="invBaseRev" class="py-3 text-right font-mono-num font-semibold text-slate-900">₹0.00</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="mt-4 pt-4 border-t border-slate-200 space-y-1.5 text-xs sm:text-sm max-w-xs ml-auto">
+          <div id="invGstRow" class="hidden justify-between text-slate-600">
+            <span id="invGstLabel">GST</span>
+            <span id="invGstAmt" class="font-mono-num">₹0.00</span>
+          </div>
+          <div class="flex justify-between font-bold text-slate-900 text-base pt-2 border-t border-slate-200">
+            <span>Total Billed</span>
+            <span id="invTotal" class="font-mono-num">₹0.00</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="no-print pt-4 border-t border-slate-200 flex items-center justify-end gap-2.5">
+        <button type="button" onclick="closeInvoiceModal()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 cursor-pointer">
+          Close
+        </button>
+        <button type="button" onclick="window.print()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 cursor-pointer">
+          Print / Save PDF
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'tpi_executive_finance_v1';
+    let entries = [];
+    let selectedMonth = 'all';
+    let quickPeriod = 'all';
+    let trendChartInstance = null;
+    let categoryChartInstance = null;
+
+    function getLocalTodayISO() {
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = String(now.getMonth() + 1).padStart(2, '0');
+      const day = String(now.getDate()).padStart(2, '0');
+      return `${year}-${month}-${day}`;
+    }
+
+    function setWorkDateToToday() {
+      const dateInput = document.getElementById('workDate');
+      if (dateInput) {
+        dateInput.value = getLocalTodayISO();
+      }
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const msgEl = document.getElementById('toastMsg');
+      msgEl.textContent = message;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2400);
+    }
+
+    function formatINR(num) {
+      const val = Number.isFinite(num) ? num : 0;
+      const sign = val < 0 ? '-' : '';
+      const abs = Math.abs(val);
+      return sign + '₹' + abs.toLocaleString('en-IN', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function computeEntryFinancials(rawAmount, rawCost, gstEnabled, gstMode, gstRate) {
+      const amount = Math.max(0, parseFloat(rawAmount) || 0);
+      const cost = Math.max(0, parseFloat(rawCost) || 0);
+      const rate = gstEnabled ? (Math.max(0, parseFloat(gstRate) || 0)) : 0;
+
+      let baseRevenue = amount;
+      let gstAmount = 0;
+      let totalBilled = amount;
+
+      if (gstEnabled && rate > 0) {
+        if (gstMode === 'inclusive') {
+          totalBilled = amount;
+          baseRevenue = amount / (1 + rate / 100);
+          gstAmount = totalBilled - baseRevenue;
+        } else {
+          baseRevenue = amount;
+          gstAmount = baseRevenue * (rate / 100);
+          totalBilled = baseRevenue + gstAmount;
+        }
+      }
+
+      const cgstAmount = gstAmount / 2;
+      const sgstAmount = gstAmount / 2;
+      const netProfit = baseRevenue - cost;
+      const marginPct = baseRevenue > 0 ? (netProfit / baseRevenue) * 100 : (netProfit < 0 ? -100 : 0);
+
+      return {
+        baseRevenue,
+        gstAmount,
+        cgstAmount,
+        sgstAmount,
+        totalBilled,
+        cost,
+        netProfit,
+        marginPct
+      };
+    }
+
+    function setCategory(btn) {
+      document.querySelectorAll('.cat-btn').forEach(b => {
+        b.classList.remove('seg-active');
+        b.classList.add('seg-idle');
+      });
+      btn.classList.remove('seg-idle');
+      btn.classList.add('seg-active');
+      const cat = btn.dataset.cat;
+      document.getElementById('workCategory').value = cat;
+
+      const hint = document.getElementById('modelHintTag');
+      if (cat === 'Model Sale' || cat === 'Custom Modeling') {
+        hint.textContent = '(Recommended for Model / CAD tracking)';
+        hint.className = 'text-[10px] font-semibold text-indigo-300';
+      } else {
+        hint.textContent = '(Optional — great for Model Sales)';
+        hint.className = 'text-[10px] font-normal text-indigo-300/80';
+      }
+    }
+
+    function toggleGstSection() {
+      const enabled = document.getElementById('gstEnabled').checked;
+      const panel = document.getElementById('gstControlsPanel');
+      const pill = document.getElementById('gstStatePill');
+
+      if (enabled) {
+        panel.classList.remove('hidden');
+        pill.textContent = 'ON';
+        pill.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-400/30';
+      } else {
+        panel.classList.add('hidden');
+        pill.textContent = 'OFF (Optional)';
+        pill.className = 'text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-white/10';
+      }
+      updateLiveReceipt();
+    }
+
+    function setGstMode(btn) {
+      document.querySelectorAll('.gst-mode-btn').forEach(b => {
+        b.classList.remove('seg-active');
+        b.classList.add('seg-idle');
+      });
+      btn.classList.remove('seg-idle');
+      btn.classList.add('seg-active');
+      document.getElementById('gstMode').value = btn.dataset.mode;
+      updateLiveReceipt();
+    }
+
+    function setGstRate(btn) {
+      document.querySelectorAll('.gst-rate-btn').forEach(b => {
+        b.classList.remove('seg-active');
+        b.classList.add('seg-idle');
+      });
+      btn.classList.remove('seg-idle');
+      btn.classList.add('seg-active');
+      document.getElementById('gstRate').value = btn.dataset.rate;
+      updateLiveReceipt();
+    }
+
+    function updateLiveReceipt() {
+      const amount = document.getElementById('amountCharged').value;
+      const cost = document.getElementById('materialCost').value;
+      const gstEnabled = document.getElementById('gstEnabled').checked;
+      const gstMode = document.getElementById('gstMode').value;
+      const gstRate = parseFloat(document.getElementById('gstRate').value) || 0;
+
+      const fin = computeEntryFinancials(amount, cost, gstEnabled, gstMode, gstRate);
+
+      document.getElementById('prevBaseRev').textContent = formatINR(fin.baseRevenue);
+      document.getElementById('prevTotalBilled').textContent = formatINR(fin.totalBilled);
+      document.getElementById('prevCost').textContent = '- ' + formatINR(fin.cost);
+
+      const badge = document.getElementById('previewGstBadge');
+      const gstBox = document.getElementById('prevGstBreakdown');
+      if (gstEnabled) {
+        badge.textContent = `${gstRate}% ${gstMode.toUpperCase()}`;
+        badge.className = 'text-[11px] font-mono-num font-semibold px-2.5 py-1 rounded-lg bg-indigo-500/20 text-indigo-300 border border-indigo-400/30';
+        gstBox.classList.remove('hidden');
+        const halfRate = (gstRate / 2).toFixed(gstRate % 2 === 0 ? 0 : 1);
+        document.getElementById('prevCgstRate').textContent = halfRate;
+        document.getElementById('prevSgstRate').textContent = halfRate;
+        document.getElementById('prevCgstAmt').textContent = formatINR(fin.cgstAmount);
+        document.getElementById('prevSgstAmt').textContent = formatINR(fin.sgstAmount);
+      } else {
+        badge.textContent = 'GST OFF';
+        badge.className = 'text-[11px] font-mono-num font-semibold px-2.5 py-1 rounded-lg bg-white/[0.06] text-slate-300 border border-white/10';
+        gstBox.classList.add('hidden');
+      }
+
+      const profitEl = document.getElementById('prevNetProfit');
+      const labelEl = document.getElementById('prevProfitLabel');
+      const marginEl = document.getElementById('prevMarginText');
+
+      profitEl.textContent = formatINR(fin.netProfit);
+      marginEl.textContent = `${fin.marginPct.toFixed(1)}% margin`;
+
+      if (fin.netProfit < 0) {
+        labelEl.textContent = 'Estimated Net Loss';
+        labelEl.className = 'text-xs font-semibold uppercase tracking-wider text-rose-300';
+        profitEl.className = 'font-mono-num text-2xl font-extrabold text-rose-400';
+      } else {
+        labelEl.textContent = 'Estimated Net Profit';
+        labelEl.className = 'text-xs font-semibold uppercase tracking-wider text-emerald-300';
+        profitEl.className = 'font-mono-num text-2xl font-extrabold text-emerald-400';
+      }
+    }
+
+    function loadEntries() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        entries = Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        entries = [];
+      }
+    }
+
+    function saveEntries() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+      } catch (e) {
+        showToast('Storage full or blocked in browser');
+      }
+    }
+
+    function addEntry(event) {
+      event.preventDefault();
+
+      const title = document.getElementById('workTitle').value.trim();
+      const date = document.getElementById('workDate').value || getLocalTodayISO();
+      const category = document.getElementById('workCategory').value;
+      const modelName = document.getElementById('modelName').value.trim();
+      const clientName = document.getElementById('clientName').value.trim();
+      const clientPhone = document.getElementById('clientPhone').value.trim();
+      const amountCharged = parseFloat(document.getElementById('amountCharged').value) || 0;
+      const materialCost = parseFloat(document.getElementById('materialCost').value) || 0;
+      const gstEnabled = document.getElementById('gstEnabled').checked;
+      const gstMode = document.getElementById('gstMode').value;
+      const gstRate = parseFloat(document.getElementById('gstRate').value) || 0;
+      const notes = document.getElementById('workNotes').value.trim();
+
+      if (!title || !date) {
+        showToast('Please enter title and date');
+        return;
+      }
+
+      const newEntry = {
+        id: 'TPI-' + Date.now().toString(36).toUpperCase(),
+        title,
+        date,
+        category,
+        modelName,
+        clientName,
+        clientPhone,
+        amountCharged,
+        materialCost,
+        gstEnabled,
+        gstMode,
+        gstRate,
+        notes,
+        createdAt: Date.now()
+      };
+
+      entries.unshift(newEntry);
+      saveEntries();
+      resetForm(false);
+      renderAll();
+      showToast('Record saved to ledger');
+    }
+
+    function resetForm(showMsg = true) {
+      document.getElementById('workTitle').value = '';
+      setWorkDateToToday();
+      document.getElementById('modelName').value = '';
+      document.getElementById('clientName').value = '';
+      document.getElementById('clientPhone').value = '';
+      document.getElementById('amountCharged').value = '';
+      document.getElementById('materialCost').value = '';
+      document.getElementById('workNotes').value = '';
+      document.getElementById('gstEnabled').checked = false;
+      toggleGstSection();
+      updateLiveReceipt();
+      if (showMsg) showToast('Form reset');
+    }
+
+    function deleteEntry(id) {
+      entries = entries.filter(item => item.id !== id);
+      saveEntries();
+      renderAll();
+      showToast('Record deleted');
+    }
+
+    function clearAllData() {
+      if (!entries.length) {
+        showToast('Ledger is already empty');
+        return;
+      }
+      if (confirm('Are you sure you want to delete all saved records? This cannot be undone.')) {
+        entries = [];
+        saveEntries();
+        selectedMonth = 'all';
+        quickPeriod = 'all';
+        renderAll();
+        showToast('All records cleared');
+      }
+    }
+
+    function getMonthKey(dateStr) {
+      return (dateStr || '').slice(0, 7);
+    }
+
+    function formatMonthLabel(ym) {
+      if (!ym || !/^\d{4}-\d{2}$/.test(ym)) return ym || '—';
+      const [y, m] = ym.split('-').map(Number);
+      const d = new Date(y, m - 1, 1);
+      return d.toLocaleDateString('en-IN', { month: 'short', year: 'numeric' });
+    }
+
+    function getRelativeMonthKey(offsetMonths) {
+      const now = new Date();
+      const d = new Date(now.getFullYear(), now.getMonth() + offsetMonths, 1);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      return `${y}-${m}`;
+    }
+
+    function selectQuickPeriod(mode) {
+      quickPeriod = mode;
+      if (mode === 'this_month') {
+        selectedMonth = getRelativeMonthKey(0);
+      } else if (mode === 'last_month') {
+        selectedMonth = getRelativeMonthKey(-1);
+      } else {
+        selectedMonth = 'all';
+      }
+      syncPeriodButtons();
+      renderAll();
+    }
+
+    function handleMonthDropdownChange() {
+      const val = document.getElementById('monthFilter').value;
+      selectedMonth = val;
+      if (val === 'all') {
+        quickPeriod = 'all';
+      } else if (val === getRelativeMonthKey(0)) {
+        quickPeriod = 'this_month';
+      } else if (val === getRelativeMonthKey(-1)) {
+        quickPeriod = 'last_month';
+      } else {
+        quickPeriod = 'custom';
+      }
+      syncPeriodButtons();
+      renderAll();
+    }
+
+    function syncPeriodButtons() {
+      const map = {
+        this_month: 'quickThisMonth',
+        last_month: 'quickLastMonth',
+        all: 'quickAllTime'
+      };
+      Object.entries(map).forEach(([key, id]) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (quickPeriod === key) {
+          el.classList.remove('pill-idle');
+          el.classList.add('pill-active');
+        } else {
+          el.classList.remove('pill-active');
+          el.classList.add('pill-idle');
+        }
+      });
+    }
+
+    function populateMonthFilter() {
+      const select = document.getElementById('monthFilter');
+      const monthsSet = new Set();
+      entries.forEach(e => {
+        const mk = getMonthKey(e.date);
+        if (mk) monthsSet.add(mk);
+      });
+      const sortedMonths = Array.from(monthsSet).sort().reverse();
+
+      select.innerHTML = '<option value="all">All Months</option>';
+      sortedMonths.forEach(mk => {
+        const opt = document.createElement('option');
+        opt.value = mk;
+        opt.textContent = formatMonthLabel(mk);
+        select.appendChild(opt);
+      });
+
+      if (selectedMonth !== 'all' && !sortedMonths.includes(selectedMonth)) {
+        const opt = document.createElement('option');
+        opt.value = selectedMonth;
+        opt.textContent = formatMonthLabel(selectedMonth);
+        select.appendChild(opt);
+      }
+      select.value = selectedMonth;
+    }
+
+    function getPeriodFilteredEntries() {
+      if (selectedMonth === 'all') return entries;
+      return entries.filter(e => getMonthKey(e.date) === selectedMonth);
+    }
+
+    function getTableFilteredEntries(baseList) {
+      const q = (document.getElementById('searchQuery').value || '').trim().toLowerCase();
+      const cat = document.getElementById('categoryFilter').value;
+
+      return baseList.filter(e => {
+        const catMatch = cat === 'all' || e.category === cat;
+        if (!catMatch) return false;
+        if (!q) return true;
+        const hay = `${e.title} ${e.modelName || ''} ${e.clientName || ''} ${e.category} ${e.notes || ''}`.toLowerCase();
+        return hay.includes(q);
+      });
+    }
+
+    function renderKPIs(periodEntries) {
+      let baseRevenue = 0;
+      let grossBilled = 0;
+      let totalCost = 0;
+      let gstTotal = 0;
+      let cgstTotal = 0;
+      let sgstTotal = 0;
+      let modelProfit = 0;
+      let modelRevenue = 0;
+      let modelCount = 0;
+
+      periodEntries.forEach(e => {
+        const fin = computeEntryFinancials(e.amountCharged, e.materialCost, e.gstEnabled, e.gstMode, e.gstRate);
+        baseRevenue += fin.baseRevenue;
+        grossBilled += fin.totalBilled;
+        totalCost += fin.cost;
+        gstTotal += fin.gstAmount;
+        cgstTotal += fin.cgstAmount;
+        sgstTotal += fin.sgstAmount;
+
+        if (e.category === 'Model Sale') {
+          modelProfit += fin.netProfit;
+          modelRevenue += fin.baseRevenue;
+          modelCount += 1;
+        }
+      });
+
+      const netProfit = baseRevenue - totalCost;
+      const marginPct = baseRevenue > 0 ? (netProfit / baseRevenue) * 100 : (netProfit < 0 ? -100 : 0);
+      const costRatio = baseRevenue > 0 ? Math.min(100, (totalCost / baseRevenue) * 100) : (totalCost > 0 ? 100 : 0);
+
+      document.getElementById('kpiRevenue').textContent = formatINR(baseRevenue);
+      document.getElementById('kpiGrossBilled').textContent = `Gross: ${formatINR(grossBilled)}`;
+      document.getElementById('kpiOrderCount').textContent = String(periodEntries.length);
+
+      document.getElementById('kpiCost').textContent = formatINR(totalCost);
+      document.getElementById('kpiCostRatioText').textContent = `${costRatio.toFixed(1)}% of revenue`;
+      document.getElementById('kpiCostBar').style.width = `${costRatio}%`;
+
+      const heroCard = document.getElementById('heroProfitCard');
+      const profitLabel = document.getElementById('kpiProfitLabel');
+      const netProfitEl = document.getElementById('kpiNetProfit');
+      const marginBadge = document.getElementById('kpiMarginBadge');
+      const statusText = document.getElementById('kpiStatusText');
+
+      netProfitEl.textContent = formatINR(netProfit);
+      marginBadge.textContent = `${marginPct.toFixed(1)}%`;
+
+      if (netProfit < 0) {
+        heroCard.classList.remove('shadow-heroProfit');
+        heroCard.classList.add('shadow-heroLoss');
+        profitLabel.textContent = 'Net Loss';
+        profitLabel.className = 'text-[11px] font-semibold uppercase tracking-wider text-rose-300';
+        netProfitEl.className = 'font-mono-num text-xl sm:text-2xl font-extrabold tracking-tight text-rose-400';
+        marginBadge.className = 'font-mono-num text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-300 border border-rose-400/25';
+        statusText.textContent = 'Deficit';
+        statusText.className = 'font-semibold text-rose-300';
+      } else {
+        heroCard.classList.remove('shadow-heroLoss');
+        heroCard.classList.add('shadow-heroProfit');
+        profitLabel.textContent = 'Net Profit';
+        profitLabel.className = 'text-[11px] font-semibold uppercase tracking-wider text-emerald-300';
+        netProfitEl.className = 'font-mono-num text-xl sm:text-2xl font-extrabold tracking-tight text-emerald-400';
+        marginBadge.className = 'font-mono-num text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/25';
+        statusText.textContent = periodEntries.length ? 'Profitable' : 'Ready';
+        statusText.className = 'font-semibold text-emerald-300';
+      }
+
+      document.getElementById('kpiModelProfit').textContent = formatINR(modelProfit);
+      document.getElementById('kpiModelRevText').textContent = `Rev: ${formatINR(modelRevenue)}`;
+      document.getElementById('kpiModelCount').textContent = `${modelCount} sold`;
+
+      document.getElementById('kpiGstTotal').textContent = formatINR(gstTotal);
+      document.getElementById('kpiGstSplit').textContent = `CGST ${formatINR(cgstTotal)} • SGST ${formatINR(sgstTotal)}`;
+
+      const heading = document.getElementById('periodHeading');
+      const badge = document.getElementById('periodBadge');
+      const subtext = document.getElementById('periodSubtext');
+      const prevDelta = document.getElementById('kpiPrevDelta');
+
+      badge.textContent = `${periodEntries.length} ${periodEntries.length === 1 ? 'entry' : 'entries'}`;
+
+      if (selectedMonth === 'all') {
+        heading.textContent = 'All-Time Financial Overview';
+        subtext.textContent = periodEntries.length
+          ? 'Showing combined performance across all recorded months.'
+          : 'Clean empty ledger ready — add a 3D print order, model sale, or expense below.';
+        prevDelta.textContent = 'All-time view';
+      } else {
+        heading.textContent = `${formatMonthLabel(selectedMonth)} Overview`;
+        subtext.textContent = `Filtered performance for ${formatMonthLabel(selectedMonth)}.`;
+        const [y, m] = selectedMonth.split('-').map(Number);
+        const prevDate = new Date(y, m - 2, 1);
+        const prevKey = `${prevDate.getFullYear()}-${String(prevDate.getMonth() + 1).padStart(2, '0')}`;
+        const prevEntries = entries.filter(e => getMonthKey(e.date) === prevKey);
+        const prevProfit = prevEntries.reduce((acc, e) => {
+          const f = computeEntryFinancials(e.amountCharged, e.materialCost, e.gstEnabled, e.gstMode, e.gstRate);
+          return acc + f.netProfit;
+        }, 0);
+        const diff = netProfit - prevProfit;
+        prevDelta.textContent = `${diff >= 0 ? '+' : ''}${formatINR(diff)} vs ${formatMonthLabel(prevKey)}`;
+      }
+
+      const avgOrder = periodEntries.length ? baseRevenue / periodEntries.length : 0;
+      document.getElementById('healthAvgOrder').textContent = formatINR(avgOrder);
+
+      const byMonth = {};
+      entries.forEach(e => {
+        const mk = getMonthKey(e.date);
+        if (!mk) return;
+        const f = computeEntryFinancials(e.amountCharged, e.materialCost, e.gstEnabled, e.gstMode, e.gstRate);
+        byMonth[mk] = (byMonth[mk] || 0) + f.netProfit;
+      });
+      const monthKeys = Object.keys(byMonth);
+      if (monthKeys.length) {
+        const bestKey = monthKeys.reduce((a, b) => (byMonth[a] >= byMonth[b] ? a : b));
+        document.getElementById('healthBestMonth').textContent = `${formatMonthLabel(bestKey)} (${formatINR(byMonth[bestKey])})`;
+      } else {
+        document.getElementById('healthBestMonth').textContent = '—';
+      }
+    }
+
+    function renderModelSalesSection(periodEntries) {
+      const tbody = document.getElementById('modelSalesBody');
+      const emptyEl = document.getElementById('modelSalesEmpty');
+      const totalEl = document.getElementById('modelSectionTotalProfit');
+
+      const modelRows = periodEntries.filter(e => e.category === 'Model Sale');
+      let sumProfit = 0;
+
+      tbody.innerHTML = '';
+      modelRows.forEach(e => {
+        const fin = computeEntryFinancials(e.amountCharged, e.materialCost, e.gstEnabled, e.gstMode, e.gstRate);
+        sumProfit += fin.netProfit;
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-white/[0.025] transition';
+        tr.innerHTML = `
+          <td class="py-3 px-3 font-mono-num text-slate-300 whitespace-nowrap">${escapeHtml(e.date)}</td>
+          <td class="py-3 px-3 text-white font-medium">${escapeHtml(e.clientName || '—')}</td>
+          <td class="py-3 px-3 text-indigo-200">${escapeHtml(e.modelName || e.title)}</td>
+          <td class="py-3 px-3 text-right font-mono-num text-sky-300">${formatINR(fin.baseRevenue)}</td>
+          <td class="py-3 px-3 text-right font-mono-num text-amber-300">${formatINR(fin.cost)}</td>
+          <td class="py-3 px-3 text-right font-mono-num font-bold ${fin.netProfit < 0 ? 'text-rose-400' : 'text-emerald-400'}">${formatINR(fin.netProfit)}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      totalEl.textContent = formatINR(sumProfit);
+      emptyEl.classList.toggle('hidden', modelRows.length > 0);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function renderLedgerTable(filteredEntries) {
+      const tbody = document.getElementById('ledgerBody');
+      const emptyEl = document.getElementById('ledgerEmpty');
+
+      tbody.innerHTML = '';
+      filteredEntries.forEach(e => {
+        const fin = computeEntryFinancials(e.amountCharged, e.materialCost, e.gstEnabled, e.gstMode, e.gstRate);
+        const cleanPhone = (e.clientPhone || '').replace(/\D/g, '');
+        const waNumber = cleanPhone.length === 10 ? '91' + cleanPhone : cleanPhone;
+        const waText = encodeURIComponent(
+          `Namaste ${e.clientName || 'Customer'}, thank you for your order with 3D Printing Indore (${e.title}). Total Billed: ${formatINR(fin.totalBilled)}.`
+        );
+
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-white/[0.025] transition';
+        tr.innerHTML = `
+          <td class="py-3 px-3 font-mono-num text-slate-300 whitespace-nowrap">${escapeHtml(e.date)}</td>
+          <td class="py-3 px-3 whitespace-nowrap">
+            <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white/[0.05] text-slate-200 border border-white/[0.08]">
+              ${escapeHtml(e.category)}
+            </span>
+          </td>
+          <td class="py-3 px-3">
+            <div class="font-semibold text-white">${escapeHtml(e.title)}</div>
+            ${e.modelName ? `<div class="text-[11px] text-indigo-300">Model: ${escapeHtml(e.modelName)}</div>` : ''}
+            ${e.notes ? `<div class="text-[11px] text-slate-400 truncate max-w-xs">${escapeHtml(e.notes)}</div>` : ''}
+          </td>
+          <td class="py-3 px-3">
+            <div class="text-slate-200">${escapeHtml(e.clientName || '—')}</div>
+            ${e.clientPhone ? `<div class="text-[11px] font-mono-num text-slate-400">${escapeHtml(e.clientPhone)}</div>` : ''}
+          </td>
+          <td class="py-3 px-3 text-right font-mono-num text-white">${formatINR(fin.baseRevenue)}</td>
+          <td class="py-3 px-3 text-right font-mono-num text-violet-300">${e.gstEnabled ? formatINR(fin.gstAmount) : '—'}</td>
+          <td class="py-3 px-3 text-right font-mono-num text-amber-300">${formatINR(fin.cost)}</td>
+          <td class="py-3 px-3 text-right font-mono-num font-bold ${fin.netProfit < 0 ? 'text-rose-400' : 'text-emerald-400'}">${formatINR(fin.netProfit)}</td>
+          <td class="py-3 px-3 text-right whitespace-nowrap space-x-1.5">
+            ${waNumber ? `<a href="https://wa.me/${waNumber}?text=${waText}" target="_blank" rel="noopener" class="inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25 border border-emerald-500/25 transition">WhatsApp</a>` : ''}
+            <button type="button" onclick="openInvoice('${e.id}')" class="inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-indigo-500/15 text-indigo-300 hover:bg-indigo-500/25 border border-indigo-500/25 transition cursor-pointer">Invoice</button>
+            <button type="button" onclick="deleteEntry('${e.id}')" class="inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-rose-500/15 text-rose-300 hover:bg-rose-500/25 border border-rose-500/25 transition cursor-pointer">Delete</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      emptyEl.classList.toggle('hidden', filteredEntries.length > 0);
+    }
+
+    function openInvoice(id) {
+      const entry = entries.find(item => item.id === id);
+      if (!entry) return;
+      const fin = computeEntryFinancials(entry.amountCharged, entry.materialCost, entry.gstEnabled, entry.gstMode, entry.gstRate);
+
+      document.getElementById('invDate').textContent = `Date: ${entry.date}`;
+      document.getElementById('invCustomer').textContent = entry.clientName || 'Customer';
+      document.getElementById('invPhone').textContent = entry.clientPhone ? `Phone: ${entry.clientPhone}` : '';
+      document.getElementById('invCategory').textContent = entry.category;
+      document.getElementById('invId').textContent = `Ref: ${entry.id}`;
+      document.getElementById('invTitle').textContent = entry.title;
+      document.getElementById('invModel').textContent = entry.modelName ? `Model / Design: ${entry.modelName}` : '';
+      document.getElementById('invNotes').textContent = entry.notes || '';
+      document.getElementById('invBaseRev').textContent = formatINR(fin.baseRevenue);
+      document.getElementById('invTotal').textContent = formatINR(fin.totalBilled);
+
+      const gstRow = document.getElementById('invGstRow');
+      if (entry.gstEnabled && entry.gstRate > 0) {
+        gstRow.classList.remove('hidden');
+        gstRow.classList.add('flex');
+        document.getElementById('invGstLabel').textContent = `GST (${entry.gstRate}% — CGST + SGST)`;
+        document.getElementById('invGstAmt').textContent = formatINR(fin.gstAmount);
+      } else {
+        gstRow.classList.add('hidden');
+        gstRow.classList.remove('flex');
+      }
+
+      const modal = document.getElementById('invoiceModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeInvoiceModal() {
+      const modal = document.getElementById('invoiceModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderCharts(periodEntries) {
+      const monthAgg = {};
+      entries.forEach(e => {
+        const mk = getMonthKey(e.date);
+        if (!mk) return;
+        if (!monthAgg[mk]) monthAgg[mk] = { rev: 0, cost: 0, profit: 0 };
+        const f = computeEntryFinancials(e.amountCharged, e.materialCost, e.gstEnabled, e.gstMode, e.gstRate);
+        monthAgg[mk].rev += f.baseRevenue;
+        monthAgg[mk].cost += f.cost;
+        monthAgg[mk].profit += f.netProfit;
+      });
+      const sortedKeys = Object.keys(monthAgg).sort();
+      const labels = sortedKeys.map(formatMonthLabel);
+
+      const trendCtx = document.getElementById('trendChart').getContext('2d');
+      if (trendChartInstance) trendChartInstance.destroy();
+      trendChartInstance = new Chart(trendCtx, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [
+            {
+              label: 'Revenue',
+              data: sortedKeys.map(k => monthAgg[k].rev),
+              backgroundColor: 'rgba(56, 189, 248, 0.55)',
+              borderColor: 'rgba(56, 189, 248, 0.95)',
+              borderWidth: 1,
+              borderRadius: 6
+            },
+            {
+              label: 'Cost',
+              data: sortedKeys.map(k => monthAgg[k].cost),
+              backgroundColor: 'rgba(251, 191, 36, 0.55)',
+              borderColor: 'rgba(251, 191, 36, 0.95)',
+              borderWidth: 1,
+              borderRadius: 6
+            },
+            {
+              type: 'line',
+              label: 'Net Profit',
+              data: sortedKeys.map(k => monthAgg[k].profit),
+              borderColor: '#34d399',
+              backgroundColor: '#34d399',
+              tension: 0.35,
+              pointRadius: 4
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false }
+          },
+          scales: {
+            x: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.04)' } },
+            y: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.06)' } }
+          }
+        }
+      });
+
+      const catAgg = {};
+      periodEntries.forEach(e => {
+        const f = computeEntryFinancials(e.amountCharged, e.materialCost, e.gstEnabled, e.gstMode, e.gstRate);
+        const val = f.baseRevenue > 0 ? f.baseRevenue : f.cost;
+        catAgg[e.category] = (catAgg[e.category] || 0) + val;
+      });
+      const catKeys = Object.keys(catAgg);
+      const palette = ['#6366f1', '#10b981', '#38bdf8', '#f59e0b', '#a855f7', '#f43f5e'];
+
+      const catCtx = document.getElementById('categoryChart').getContext('2d');
+      if (categoryChartInstance) categoryChartInstance.destroy();
+      categoryChartInstance = new Chart(catCtx, {
+        type: 'doughnut',
+        data: {
+          labels: catKeys.length ? catKeys : ['No Data'],
+          datasets: [{
+            data: catKeys.length ? catKeys.map(k => catAgg[k]) : [1],
+            backgroundColor: catKeys.length ? catKeys.map((_, idx) => palette[idx % palette.length]) : ['rgba(255,255,255,0.08)'],
+            borderWidth: 0
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '66%',
+          plugins: {
+            legend: { display: false }
+          }
+        }
+      });
+
+      const legendEl = document.getElementById('categoryLegend');
+      legendEl.innerHTML = '';
+      catKeys.forEach((k, idx) => {
+        const color = palette[idx % palette.length];
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between text-slate-300';
+        row.innerHTML = `
+          <span class="flex items-center gap-2 truncate"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${color}"></span><span class="truncate">${escapeHtml(k)}</span></span>
+          <span class="font-mono-num text-slate-200 ml-2">${formatINR(catAgg[k])}</span>
+        `;
+        legendEl.appendChild(row);
+      });
+    }
+
+    function exportCSV() {
+      if (!entries.length) {
+        showToast('No records to export');
+        return;
+      }
+      const headers = [
+        'ID', 'Date', 'Category', 'Title', 'ModelName', 'Customer', 'Phone',
+        'BaseRevenue', 'GSTEnabled', 'GSTMode', 'GSTRate', 'GSTAmount', 'TotalBilled',
+        'MaterialCost', 'NetProfit', 'Notes'
+      ];
+      const rows = entries.map(e => {
+        const f = computeEntryFinancials(e.amountCharged, e.materialCost, e.gstEnabled, e.gstMode, e.gstRate);
+        return [
+          e.id, e.date, e.category, e.title, e.modelName || '', e.clientName || '', e.clientPhone || '',
+          f.baseRevenue.toFixed(2), e.gstEnabled ? 'Yes' : 'No', e.gstMode || '', e.gstRate || 0,
+          f.gstAmount.toFixed(2), f.totalBilled.toFixed(2), f.cost.toFixed(2), f.netProfit.toFixed(2),
+          e.notes || ''
+        ].map(val => `"${String(val).replace(/"/g, '""')}"`).join(',');
+      });
+
+      const csvContent = [headers.join(','), ...rows].join('
+');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `3d-printing-indore-ledger-${getLocalTodayISO()}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('CSV exported');
+    }
+
+    function renderAll() {
+      populateMonthFilter();
+      const periodEntries = getPeriodFilteredEntries();
+      const tableEntries = getTableFilteredEntries(periodEntries);
+      renderKPIs(periodEntries);
+      renderModelSalesSection(periodEntries);
+      renderLedgerTable(tableEntries);
+      renderCharts(periodEntries);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      setWorkDateToToday();
+      loadEntries();
+      updateLiveReceipt();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
