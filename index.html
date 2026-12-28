@@ -6,6 +6,7 @@
   <title>3D Printing Indore — Executive Financial Suite</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -164,10 +165,53 @@
   <div class="ambient-bg"></div>
 
   <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-5 right-5 z-[60] transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+  <div id="toast" class="fixed bottom-5 right-5 z-[80] transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
     <div class="flex items-center gap-2.5 bg-slate-900/95 backdrop-blur-xl text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-2xl shadow-2xl border border-white/15">
-      <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]"></span>
+      <span id="toastDot" class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]"></span>
       <span id="toastMsg">Saved</span>
+    </div>
+  </div>
+
+  <!-- Supabase Auth Modal (Login / Sign Up) -->
+  <div id="authModal" class="fixed inset-0 z-[70] flex items-center justify-center bg-[#050608]/95 backdrop-blur-xl p-4">
+    <div class="luxury-card rounded-3xl max-w-md w-full p-6 sm:p-8 border border-white/10">
+      <div class="flex items-center gap-3 mb-6">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-indigo-500 via-violet-500 to-emerald-400 p-[1px] shrink-0">
+          <div class="w-full h-full rounded-[11px] bg-[#0B0D12] flex items-center justify-center">
+            <svg class="w-5 h-5 text-indigo-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9"/>
+            </svg>
+          </div>
+        </div>
+        <div>
+          <h2 class="text-lg font-bold text-white">3D Printing Indore</h2>
+          <p class="text-xs text-slate-400">Secure Cloud Ledger • Supabase Auth</p>
+        </div>
+      </div>
+
+      <div id="configWarning" class="hidden mb-4 p-3 rounded-xl bg-amber-500/10 border border-amber-400/25 text-xs text-amber-200 leading-relaxed">
+        <strong>Setup Required:</strong> Add your Supabase <code>URL</code> and <code>ANON KEY</code> in the code (<code>SUPABASE_URL</code> &amp; <code>SUPABASE_ANON_KEY</code>) to enable cloud sync.
+      </div>
+
+      <div class="flex gap-1 p-1 rounded-xl bg-white/[0.04] border border-white/[0.08] mb-5">
+        <button type="button" id="tabSignIn" onclick="switchAuthTab('signin')" class="flex-1 py-2 rounded-lg text-xs font-semibold transition pill-active cursor-pointer">Sign In</button>
+        <button type="button" id="tabSignUp" onclick="switchAuthTab('signup')" class="flex-1 py-2 rounded-lg text-xs font-semibold transition pill-idle cursor-pointer">Create Account</button>
+      </div>
+
+      <form id="authForm" onsubmit="handleAuthSubmit(event)" class="space-y-4">
+        <div>
+          <label for="authEmail" class="block text-xs font-semibold text-slate-300 mb-1.5">Email Address</label>
+          <input type="email" id="authEmail" required placeholder="you@example.com" class="dark-input w-full rounded-xl px-3.5 py-2.5 text-sm" />
+        </div>
+        <div>
+          <label for="authPassword" class="block text-xs font-semibold text-slate-300 mb-1.5">Password</label>
+          <input type="password" id="authPassword" required minlength="6" placeholder="••••••••" class="dark-input w-full rounded-xl px-3.5 py-2.5 text-sm" />
+        </div>
+        <div id="authError" class="hidden text-xs text-rose-300 bg-rose-500/10 border border-rose-500/20 rounded-xl px-3 py-2"></div>
+        <button type="submit" id="authSubmitBtn" class="w-full py-3 px-4 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-indigo-500 via-violet-500 to-indigo-600 hover:from-indigo-400 hover:to-violet-500 shadow-lg shadow-indigo-500/25 transition cursor-pointer">
+          Sign In
+        </button>
+      </form>
     </div>
   </div>
 
@@ -190,7 +234,7 @@
               Executive P&amp;L
             </span>
           </div>
-          <p class="text-[11px] text-slate-400 truncate">@3d_printing_indore • +919827476738 • Prints &amp; Model Sales</p>
+          <p id="userEmailDisplay" class="text-[11px] text-slate-400 truncate">@3d_printing_indore • +919827476738</p>
         </div>
       </div>
 
@@ -227,6 +271,14 @@
           </svg>
           <span class="hidden md:inline">Clear</span>
         </button>
+
+        <button type="button" onclick="handleSignOut()" title="Sign Out"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white/[0.04] hover:bg-white/[0.1] text-slate-300 border border-white/[0.09] transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+          </svg>
+          <span class="hidden md:inline">Logout</span>
+        </button>
       </div>
     </div>
   </header>
@@ -243,7 +295,7 @@
           </span>
         </div>
         <p id="periodSubtext" class="text-xs sm:text-sm text-slate-400 mt-0.5">
-          Clean empty ledger ready — add a 3D print order, model sale, or expense below.
+          Cloud-synced ledger protected by Supabase Row Level Security.
         </p>
       </div>
 
@@ -257,7 +309,6 @@
 
     <!-- Executive KPI Bento Grid (5 Cards) -->
     <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-      <!-- Card 1: Base Revenue -->
       <div class="luxury-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
         <div class="flex items-center justify-between">
           <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Base Revenue</span>
@@ -277,7 +328,6 @@
         </div>
       </div>
 
-      <!-- Card 2: Material & Work Cost -->
       <div class="luxury-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
         <div class="flex items-center justify-between">
           <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Total Cost</span>
@@ -298,7 +348,6 @@
         </div>
       </div>
 
-      <!-- Card 3: Hero Net Profit / Loss -->
       <div id="heroProfitCard" class="luxury-card shadow-heroProfit rounded-2xl p-4 sm:p-5 flex flex-col justify-between relative overflow-hidden">
         <div class="flex items-center justify-between gap-1">
           <span id="kpiProfitLabel" class="text-[11px] font-semibold uppercase tracking-wider text-emerald-300">Net Profit</span>
@@ -316,7 +365,6 @@
         </div>
       </div>
 
-      <!-- Card 4: Model Sale Profit (Dedicated) -->
       <div class="luxury-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between border-indigo-400/20">
         <div class="flex items-center justify-between">
           <span class="text-[11px] font-semibold uppercase tracking-wider text-indigo-300">Model Sale Profit</span>
@@ -336,7 +384,6 @@
         </div>
       </div>
 
-      <!-- Card 5: GST Liability (Optional) -->
       <div class="luxury-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
         <div class="flex items-center justify-between">
           <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">GST Collected</span>
@@ -359,21 +406,19 @@
 
     <!-- Entry Studio + Live Frosted Receipt -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-      <!-- Left 7 Cols: Entry Form -->
       <div class="lg:col-span-7 luxury-card rounded-2xl p-5 sm:p-6">
         <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-white/[0.07]">
           <div>
             <h3 class="text-base sm:text-lg font-bold text-white">New Work / Model Sale / Expense Entry</h3>
             <p class="text-xs text-slate-400">Track 3D prints, model design sales, customer names, and optional GST.</p>
           </div>
-          <span class="inline-flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">
+          <span id="syncStatusBadge" class="inline-flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">
             <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-            Auto-Saved Locally
+            Supabase Synced
           </span>
         </div>
 
         <form id="entryForm" onsubmit="addEntry(event)" class="space-y-4">
-          <!-- Category Selector Pills -->
           <div>
             <label class="block text-xs font-semibold text-slate-300 mb-1.5">Category</label>
             <input type="hidden" id="workCategory" value="3D Print Order" />
@@ -387,7 +432,6 @@
             </div>
           </div>
 
-          <!-- Work Title & Date -->
           <div class="grid grid-cols-1 sm:grid-cols-12 gap-3.5">
             <div class="sm:col-span-8">
               <label for="workTitle" class="block text-xs font-semibold text-slate-300 mb-1.5">Work / Order / Expense Title *</label>
@@ -400,7 +444,6 @@
             </div>
           </div>
 
-          <!-- Model / Design Name -->
           <div id="modelFieldWrapper" class="rounded-xl p-3.5 bg-indigo-500/[0.06] border border-indigo-400/20">
             <div class="flex items-center justify-between mb-1.5">
               <label for="modelName" class="text-xs font-semibold text-indigo-200">
@@ -411,7 +454,6 @@
               class="dark-input w-full rounded-xl px-3.5 py-2 text-sm" />
           </div>
 
-          <!-- Customer / Client Name & WhatsApp Phone -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
               <label for="clientName" class="block text-xs font-semibold text-slate-300 mb-1.5">Customer / Client Name</label>
@@ -425,7 +467,6 @@
             </div>
           </div>
 
-          <!-- Amount Charged & Material/Work Cost -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
               <label for="amountCharged" class="block text-xs font-semibold text-slate-300 mb-1.5">Amount Charged (₹) *</label>
@@ -447,7 +488,6 @@
             </div>
           </div>
 
-          <!-- Optional GST Toggle & Controls -->
           <div class="rounded-2xl p-4 bg-white/[0.025] border border-white/[0.07] space-y-3.5">
             <div class="flex items-center justify-between gap-3">
               <div>
@@ -493,21 +533,19 @@
             </div>
           </div>
 
-          <!-- Notes -->
           <div>
             <label for="workNotes" class="block text-xs font-semibold text-slate-300 mb-1.5">Notes (Optional)</label>
             <input type="text" id="workNotes" placeholder="e.g., STL + STEP files delivered, PLA+ Matte Black"
               class="dark-input w-full rounded-xl px-3.5 py-2.5 text-sm" />
           </div>
 
-          <!-- Submit Button -->
           <div class="pt-1 flex flex-col sm:flex-row items-center gap-3">
-            <button type="submit"
+            <button type="submit" id="saveBtn"
               class="w-full sm:flex-1 py-3 px-5 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-indigo-500 via-violet-500 to-indigo-600 hover:from-indigo-400 hover:to-violet-500 shadow-lg shadow-indigo-500/25 transition cursor-pointer flex items-center justify-center gap-2">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
               </svg>
-              <span>Save Record to Ledger</span>
+              <span>Save Record to Cloud Ledger</span>
             </button>
             <button type="button" onclick="resetForm()"
               class="w-full sm:w-auto py-3 px-4 rounded-xl font-medium text-xs sm:text-sm text-slate-300 bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] transition cursor-pointer">
@@ -517,9 +555,7 @@
         </form>
       </div>
 
-      <!-- Right 5 Cols: Live Frosted Receipt + Business Health -->
       <div class="lg:col-span-5 space-y-5">
-        <!-- Live Calculation Receipt -->
         <div class="frosted-receipt rounded-2xl p-5 sm:p-6">
           <div class="flex items-center justify-between pb-3.5 border-b border-white/[0.09]">
             <div>
@@ -568,7 +604,6 @@
           </div>
         </div>
 
-        <!-- Business Health Telemetry -->
         <div class="luxury-card rounded-2xl p-5 space-y-3.5">
           <div class="flex items-center justify-between">
             <h4 class="text-xs font-bold uppercase tracking-wider text-slate-300">Business Health Telemetry</h4>
@@ -629,7 +664,6 @@
 
     <!-- Analytics Section -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-      <!-- Monthly Profit & Revenue Trend -->
       <div class="lg:col-span-8 luxury-card rounded-2xl p-5 sm:p-6">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
           <div>
@@ -647,7 +681,6 @@
         </div>
       </div>
 
-      <!-- Category Breakdown -->
       <div class="lg:col-span-4 luxury-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
         <div>
           <h3 class="text-base sm:text-lg font-bold text-white">Revenue by Category</h3>
@@ -787,7 +820,24 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'tpi_executive_finance_v1';
+    // =========================================================================
+    // SUPABASE CONFIGURATION — Replace these 2 values with your project details
+    // =========================================================================
+    const SUPABASE_URL = 'https://birwhwmxewagifetoywa.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_pUPAjmPnhKOdPEEnkqZw7Q_vVG3bO4j';
+    // =========================================================================
+
+    const isConfigured =
+      SUPABASE_URL !== 'YOUR_SUPABASE_URL' &&
+      SUPABASE_ANON_KEY !== 'YOUR_SUPABASE_ANON_KEY' &&
+      SUPABASE_URL.startsWith('http');
+
+    const supabaseClient = isConfigured
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+      : null;
+
+    let currentUser = null;
+    let authMode = 'signin';
     let entries = [];
     let selectedMonth = 'all';
     let quickPeriod = 'all';
@@ -804,24 +854,249 @@
 
     function setWorkDateToToday() {
       const dateInput = document.getElementById('workDate');
-      if (dateInput) {
-        dateInput.value = getLocalTodayISO();
-      }
+      if (dateInput) dateInput.value = getLocalTodayISO();
     }
 
-    function showToast(message) {
+    function showToast(message, isError = false) {
       const toast = document.getElementById('toast');
       const msgEl = document.getElementById('toastMsg');
+      const dotEl = document.getElementById('toastDot');
       msgEl.textContent = message;
+      dotEl.className = isError
+        ? 'w-2 h-2 rounded-full bg-rose-400 shadow-[0_0_10px_#fb7185]'
+        : 'w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]';
       toast.classList.remove('translate-y-20', 'opacity-0');
       toast.classList.add('translate-y-0', 'opacity-100');
       clearTimeout(window.__toastTimer);
       window.__toastTimer = setTimeout(() => {
         toast.classList.remove('translate-y-0', 'opacity-100');
         toast.classList.add('translate-y-20', 'opacity-0');
-      }, 2400);
+      }, 2800);
     }
 
+    // ========================== AUTH FUNCTIONS ==========================
+    function switchAuthTab(mode) {
+      authMode = mode;
+      const signInBtn = document.getElementById('tabSignIn');
+      const signUpBtn = document.getElementById('tabSignUp');
+      const submitBtn = document.getElementById('authSubmitBtn');
+      const errEl = document.getElementById('authError');
+      errEl.classList.add('hidden');
+
+      if (mode === 'signin') {
+        signInBtn.classList.add('pill-active'); signInBtn.classList.remove('pill-idle');
+        signUpBtn.classList.add('pill-idle'); signUpBtn.classList.remove('pill-active');
+        submitBtn.textContent = 'Sign In';
+      } else {
+        signUpBtn.classList.add('pill-active'); signUpBtn.classList.remove('pill-idle');
+        signInBtn.classList.add('pill-idle'); signInBtn.classList.remove('pill-active');
+        submitBtn.textContent = 'Create Account';
+      }
+    }
+
+    async function handleAuthSubmit(e) {
+      e.preventDefault();
+      const errEl = document.getElementById('authError');
+      errEl.classList.add('hidden');
+
+      if (!supabaseClient) {
+        errEl.textContent = 'Please configure SUPABASE_URL and SUPABASE_ANON_KEY in index.html first.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      const email = document.getElementById('authEmail').value.trim();
+      const password = document.getElementById('authPassword').value;
+      const btn = document.getElementById('authSubmitBtn');
+      const originalText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Please wait...';
+
+      try {
+        if (authMode === 'signin') {
+          const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+          if (error) throw error;
+          currentUser = data.user;
+          onAuthenticated();
+        } else {
+          const { data, error } = await supabaseClient.auth.signUp({ email, password });
+          if (error) throw error;
+          if (data.session) {
+            currentUser = data.user;
+            onAuthenticated();
+          } else {
+            showToast('Account created! Please check your email to confirm.');
+            switchAuthTab('signin');
+          }
+        }
+      } catch (err) {
+        errEl.textContent = err.message || 'Authentication failed';
+        errEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = originalText;
+      }
+    }
+
+    async function handleSignOut() {
+      if (!supabaseClient) return;
+      await supabaseClient.auth.signOut();
+      currentUser = null;
+      entries = [];
+      renderAll();
+      document.getElementById('authModal').classList.remove('hidden');
+      showToast('Signed out');
+    }
+
+    async function onAuthenticated() {
+      document.getElementById('authModal').classList.add('hidden');
+      document.getElementById('userEmailDisplay').textContent = currentUser.email || '@3d_printing_indore';
+      await loadEntries();
+      renderAll();
+    }
+
+    // ========================== SUPABASE DATA SYNC ==========================
+    function mapRowToEntry(row) {
+      return {
+        id: row.id,
+        title: row.title || '',
+        date: row.date || getLocalTodayISO(),
+        category: row.category || 'Other',
+        modelName: row.model_name || '',
+        clientName: row.client_name || '',
+        clientPhone: row.client_phone || '',
+        amountCharged: parseFloat(row.amount_charged) || 0,
+        materialCost: parseFloat(row.material_cost) || 0,
+        gstEnabled: Boolean(row.gst_enabled),
+        gstMode: row.gst_mode || 'exclusive',
+        gstRate: parseFloat(row.gst_rate) || 0,
+        notes: row.notes || '',
+        createdAt: row.created_at || Date.now()
+      };
+    }
+
+    async function loadEntries() {
+      if (!supabaseClient || !currentUser) return;
+      try {
+        const { data, error } = await supabaseClient
+          .from('ledger')
+          .select('*')
+          .eq('user_id', currentUser.id)
+          .order('created_at', { ascending: false });
+        if (error) throw error;
+        entries = (data || []).map(mapRowToEntry);
+      } catch (err) {
+        showToast('Error loading data: ' + (err.message || 'Check RLS/table'), true);
+      }
+    }
+
+    async function addEntry(event) {
+      event.preventDefault();
+      if (!supabaseClient || !currentUser) {
+        showToast('Please sign in first', true);
+        return;
+      }
+
+      const title = document.getElementById('workTitle').value.trim();
+      const date = document.getElementById('workDate').value || getLocalTodayISO();
+      const category = document.getElementById('workCategory').value;
+      const modelName = document.getElementById('modelName').value.trim();
+      const clientName = document.getElementById('clientName').value.trim();
+      const clientPhone = document.getElementById('clientPhone').value.trim();
+      const amountCharged = parseFloat(document.getElementById('amountCharged').value) || 0;
+      const materialCost = parseFloat(document.getElementById('materialCost').value) || 0;
+      const gstEnabled = document.getElementById('gstEnabled').checked;
+      const gstMode = document.getElementById('gstMode').value;
+      const gstRate = parseFloat(document.getElementById('gstRate').value) || 0;
+      const notes = document.getElementById('workNotes').value.trim();
+
+      if (!title || !date) {
+        showToast('Please enter title and date', true);
+        return;
+      }
+
+      const recordId = 'TPI-' + Date.now().toString(36).toUpperCase();
+      const payload = {
+        id: recordId,
+        user_id: currentUser.id,
+        title,
+        date,
+        category,
+        model_name: modelName,
+        client_name: clientName,
+        client_phone: clientPhone,
+        amount_charged: amountCharged,
+        material_cost: materialCost,
+        gst_enabled: gstEnabled,
+        gst_mode: gstMode,
+        gst_rate: gstRate,
+        notes
+      };
+
+      const saveBtn = document.getElementById('saveBtn');
+      saveBtn.disabled = true;
+
+      try {
+        const { data, error } = await supabaseClient
+          .from('ledger')
+          .insert([payload])
+          .select()
+          .single();
+
+        if (error) throw error;
+        entries.unshift(mapRowToEntry(data));
+        resetForm(false);
+        renderAll();
+        showToast('Record saved to cloud ledger');
+      } catch (err) {
+        showToast('Save failed: ' + (err.message || 'Check ledger schema'), true);
+      } finally {
+        saveBtn.disabled = false;
+      }
+    }
+
+    async function deleteEntry(id) {
+      if (!supabaseClient || !currentUser) return;
+      try {
+        const { error } = await supabaseClient
+          .from('ledger')
+          .delete()
+          .eq('id', id)
+          .eq('user_id', currentUser.id);
+        if (error) throw error;
+        entries = entries.filter(item => item.id !== id);
+        renderAll();
+        showToast('Record deleted');
+      } catch (err) {
+        showToast('Delete failed: ' + (err.message || ''), true);
+      }
+    }
+
+    async function clearAllData() {
+      if (!entries.length) {
+        showToast('Ledger is already empty');
+        return;
+      }
+      if (!confirm('Are you sure you want to delete all your saved cloud records? This cannot be undone.')) return;
+      if (!supabaseClient || !currentUser) return;
+
+      try {
+        const { error } = await supabaseClient
+          .from('ledger')
+          .delete()
+          .eq('user_id', currentUser.id);
+        if (error) throw error;
+        entries = [];
+        selectedMonth = 'all';
+        quickPeriod = 'all';
+        renderAll();
+        showToast('All records cleared');
+      } catch (err) {
+        showToast('Clear failed: ' + (err.message || ''), true);
+      }
+    }
+
+    // ========================== FINANCIAL HELPERS ==========================
     function formatINR(num) {
       const val = Number.isFinite(num) ? num : 0;
       const sign = val < 0 ? '-' : '';
@@ -858,16 +1133,7 @@
       const netProfit = baseRevenue - cost;
       const marginPct = baseRevenue > 0 ? (netProfit / baseRevenue) * 100 : (netProfit < 0 ? -100 : 0);
 
-      return {
-        baseRevenue,
-        gstAmount,
-        cgstAmount,
-        sgstAmount,
-        totalBilled,
-        cost,
-        netProfit,
-        marginPct
-      };
+      return { baseRevenue, gstAmount, cgstAmount, sgstAmount, totalBilled, cost, netProfit, marginPct };
     }
 
     function setCategory(btn) {
@@ -977,69 +1243,6 @@
       }
     }
 
-    function loadEntries() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        const parsed = raw ? JSON.parse(raw) : [];
-        entries = Array.isArray(parsed) ? parsed : [];
-      } catch (e) {
-        entries = [];
-      }
-    }
-
-    function saveEntries() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
-      } catch (e) {
-        showToast('Storage full or blocked in browser');
-      }
-    }
-
-    function addEntry(event) {
-      event.preventDefault();
-
-      const title = document.getElementById('workTitle').value.trim();
-      const date = document.getElementById('workDate').value || getLocalTodayISO();
-      const category = document.getElementById('workCategory').value;
-      const modelName = document.getElementById('modelName').value.trim();
-      const clientName = document.getElementById('clientName').value.trim();
-      const clientPhone = document.getElementById('clientPhone').value.trim();
-      const amountCharged = parseFloat(document.getElementById('amountCharged').value) || 0;
-      const materialCost = parseFloat(document.getElementById('materialCost').value) || 0;
-      const gstEnabled = document.getElementById('gstEnabled').checked;
-      const gstMode = document.getElementById('gstMode').value;
-      const gstRate = parseFloat(document.getElementById('gstRate').value) || 0;
-      const notes = document.getElementById('workNotes').value.trim();
-
-      if (!title || !date) {
-        showToast('Please enter title and date');
-        return;
-      }
-
-      const newEntry = {
-        id: 'TPI-' + Date.now().toString(36).toUpperCase(),
-        title,
-        date,
-        category,
-        modelName,
-        clientName,
-        clientPhone,
-        amountCharged,
-        materialCost,
-        gstEnabled,
-        gstMode,
-        gstRate,
-        notes,
-        createdAt: Date.now()
-      };
-
-      entries.unshift(newEntry);
-      saveEntries();
-      resetForm(false);
-      renderAll();
-      showToast('Record saved to ledger');
-    }
-
     function resetForm(showMsg = true) {
       document.getElementById('workTitle').value = '';
       setWorkDateToToday();
@@ -1053,28 +1256,6 @@
       toggleGstSection();
       updateLiveReceipt();
       if (showMsg) showToast('Form reset');
-    }
-
-    function deleteEntry(id) {
-      entries = entries.filter(item => item.id !== id);
-      saveEntries();
-      renderAll();
-      showToast('Record deleted');
-    }
-
-    function clearAllData() {
-      if (!entries.length) {
-        showToast('Ledger is already empty');
-        return;
-      }
-      if (confirm('Are you sure you want to delete all saved records? This cannot be undone.')) {
-        entries = [];
-        saveEntries();
-        selectedMonth = 'all';
-        quickPeriod = 'all';
-        renderAll();
-        showToast('All records cleared');
-      }
     }
 
     function getMonthKey(dateStr) {
@@ -1098,13 +1279,9 @@
 
     function selectQuickPeriod(mode) {
       quickPeriod = mode;
-      if (mode === 'this_month') {
-        selectedMonth = getRelativeMonthKey(0);
-      } else if (mode === 'last_month') {
-        selectedMonth = getRelativeMonthKey(-1);
-      } else {
-        selectedMonth = 'all';
-      }
+      if (mode === 'this_month') selectedMonth = getRelativeMonthKey(0);
+      else if (mode === 'last_month') selectedMonth = getRelativeMonthKey(-1);
+      else selectedMonth = 'all';
       syncPeriodButtons();
       renderAll();
     }
@@ -1112,34 +1289,23 @@
     function handleMonthDropdownChange() {
       const val = document.getElementById('monthFilter').value;
       selectedMonth = val;
-      if (val === 'all') {
-        quickPeriod = 'all';
-      } else if (val === getRelativeMonthKey(0)) {
-        quickPeriod = 'this_month';
-      } else if (val === getRelativeMonthKey(-1)) {
-        quickPeriod = 'last_month';
-      } else {
-        quickPeriod = 'custom';
-      }
+      if (val === 'all') quickPeriod = 'all';
+      else if (val === getRelativeMonthKey(0)) quickPeriod = 'this_month';
+      else if (val === getRelativeMonthKey(-1)) quickPeriod = 'last_month';
+      else quickPeriod = 'custom';
       syncPeriodButtons();
       renderAll();
     }
 
     function syncPeriodButtons() {
-      const map = {
-        this_month: 'quickThisMonth',
-        last_month: 'quickLastMonth',
-        all: 'quickAllTime'
-      };
+      const map = { this_month: 'quickThisMonth', last_month: 'quickLastMonth', all: 'quickAllTime' };
       Object.entries(map).forEach(([key, id]) => {
         const el = document.getElementById(id);
         if (!el) return;
         if (quickPeriod === key) {
-          el.classList.remove('pill-idle');
-          el.classList.add('pill-active');
+          el.classList.remove('pill-idle'); el.classList.add('pill-active');
         } else {
-          el.classList.remove('pill-active');
-          el.classList.add('pill-idle');
+          el.classList.remove('pill-active'); el.classList.add('pill-idle');
         }
       });
     }
@@ -1189,15 +1355,8 @@
     }
 
     function renderKPIs(periodEntries) {
-      let baseRevenue = 0;
-      let grossBilled = 0;
-      let totalCost = 0;
-      let gstTotal = 0;
-      let cgstTotal = 0;
-      let sgstTotal = 0;
-      let modelProfit = 0;
-      let modelRevenue = 0;
-      let modelCount = 0;
+      let baseRevenue = 0, grossBilled = 0, totalCost = 0, gstTotal = 0, cgstTotal = 0, sgstTotal = 0;
+      let modelProfit = 0, modelRevenue = 0, modelCount = 0;
 
       periodEntries.forEach(e => {
         const fin = computeEntryFinancials(e.amountCharged, e.materialCost, e.gstEnabled, e.gstMode, e.gstRate);
@@ -1207,7 +1366,6 @@
         gstTotal += fin.gstAmount;
         cgstTotal += fin.cgstAmount;
         sgstTotal += fin.sgstAmount;
-
         if (e.category === 'Model Sale') {
           modelProfit += fin.netProfit;
           modelRevenue += fin.baseRevenue;
@@ -1237,8 +1395,7 @@
       marginBadge.textContent = `${marginPct.toFixed(1)}%`;
 
       if (netProfit < 0) {
-        heroCard.classList.remove('shadow-heroProfit');
-        heroCard.classList.add('shadow-heroLoss');
+        heroCard.classList.remove('shadow-heroProfit'); heroCard.classList.add('shadow-heroLoss');
         profitLabel.textContent = 'Net Loss';
         profitLabel.className = 'text-[11px] font-semibold uppercase tracking-wider text-rose-300';
         netProfitEl.className = 'font-mono-num text-xl sm:text-2xl font-extrabold tracking-tight text-rose-400';
@@ -1246,8 +1403,7 @@
         statusText.textContent = 'Deficit';
         statusText.className = 'font-semibold text-rose-300';
       } else {
-        heroCard.classList.remove('shadow-heroLoss');
-        heroCard.classList.add('shadow-heroProfit');
+        heroCard.classList.remove('shadow-heroLoss'); heroCard.classList.add('shadow-heroProfit');
         profitLabel.textContent = 'Net Profit';
         profitLabel.className = 'text-[11px] font-semibold uppercase tracking-wider text-emerald-300';
         netProfitEl.className = 'font-mono-num text-xl sm:text-2xl font-extrabold tracking-tight text-emerald-400';
@@ -1274,7 +1430,7 @@
         heading.textContent = 'All-Time Financial Overview';
         subtext.textContent = periodEntries.length
           ? 'Showing combined performance across all recorded months.'
-          : 'Clean empty ledger ready — add a 3D print order, model sale, or expense below.';
+          : 'Cloud-synced ledger ready — add a 3D print order, model sale, or expense below.';
         prevDelta.textContent = 'All-time view';
       } else {
         heading.textContent = `${formatMonthLabel(selectedMonth)} Overview`;
@@ -1385,8 +1541,8 @@
           <td class="py-3 px-3 text-right font-mono-num font-bold ${fin.netProfit < 0 ? 'text-rose-400' : 'text-emerald-400'}">${formatINR(fin.netProfit)}</td>
           <td class="py-3 px-3 text-right whitespace-nowrap space-x-1.5">
             ${waNumber ? `<a href="https://wa.me/${waNumber}?text=${waText}" target="_blank" rel="noopener" class="inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25 border border-emerald-500/25 transition">WhatsApp</a>` : ''}
-            <button type="button" onclick="openInvoice('${e.id}')" class="inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-indigo-500/15 text-indigo-300 hover:bg-indigo-500/25 border border-indigo-500/25 transition cursor-pointer">Invoice</button>
-            <button type="button" onclick="deleteEntry('${e.id}')" class="inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-rose-500/15 text-rose-300 hover:bg-rose-500/25 border border-rose-500/25 transition cursor-pointer">Delete</button>
+            <button type="button" onclick="openInvoice('${escapeHtml(e.id)}')" class="inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-indigo-500/15 text-indigo-300 hover:bg-indigo-500/25 border border-indigo-500/25 transition cursor-pointer">Invoice</button>
+            <button type="button" onclick="deleteEntry('${escapeHtml(e.id)}')" class="inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-rose-500/15 text-rose-300 hover:bg-rose-500/25 border border-rose-500/25 transition cursor-pointer">Delete</button>
           </td>
         `;
         tbody.appendChild(tr);
@@ -1413,24 +1569,20 @@
 
       const gstRow = document.getElementById('invGstRow');
       if (entry.gstEnabled && entry.gstRate > 0) {
-        gstRow.classList.remove('hidden');
-        gstRow.classList.add('flex');
+        gstRow.classList.remove('hidden'); gstRow.classList.add('flex');
         document.getElementById('invGstLabel').textContent = `GST (${entry.gstRate}% — CGST + SGST)`;
         document.getElementById('invGstAmt').textContent = formatINR(fin.gstAmount);
       } else {
-        gstRow.classList.add('hidden');
-        gstRow.classList.remove('flex');
+        gstRow.classList.add('hidden'); gstRow.classList.remove('flex');
       }
 
       const modal = document.getElementById('invoiceModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+      modal.classList.remove('hidden'); modal.classList.add('flex');
     }
 
     function closeInvoiceModal() {
       const modal = document.getElementById('invoiceModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+      modal.classList.add('hidden'); modal.classList.remove('flex');
     }
 
     function renderCharts(periodEntries) {
@@ -1454,39 +1606,15 @@
         data: {
           labels,
           datasets: [
-            {
-              label: 'Revenue',
-              data: sortedKeys.map(k => monthAgg[k].rev),
-              backgroundColor: 'rgba(56, 189, 248, 0.55)',
-              borderColor: 'rgba(56, 189, 248, 0.95)',
-              borderWidth: 1,
-              borderRadius: 6
-            },
-            {
-              label: 'Cost',
-              data: sortedKeys.map(k => monthAgg[k].cost),
-              backgroundColor: 'rgba(251, 191, 36, 0.55)',
-              borderColor: 'rgba(251, 191, 36, 0.95)',
-              borderWidth: 1,
-              borderRadius: 6
-            },
-            {
-              type: 'line',
-              label: 'Net Profit',
-              data: sortedKeys.map(k => monthAgg[k].profit),
-              borderColor: '#34d399',
-              backgroundColor: '#34d399',
-              tension: 0.35,
-              pointRadius: 4
-            }
+            { label: 'Revenue', data: sortedKeys.map(k => monthAgg[k].rev), backgroundColor: 'rgba(56, 189, 248, 0.55)', borderColor: 'rgba(56, 189, 248, 0.95)', borderWidth: 1, borderRadius: 6 },
+            { label: 'Cost', data: sortedKeys.map(k => monthAgg[k].cost), backgroundColor: 'rgba(251, 191, 36, 0.55)', borderColor: 'rgba(251, 191, 36, 0.95)', borderWidth: 1, borderRadius: 6 },
+            { type: 'line', label: 'Net Profit', data: sortedKeys.map(k => monthAgg[k].profit), borderColor: '#34d399', backgroundColor: '#34d399', tension: 0.35, pointRadius: 4 }
           ]
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          plugins: {
-            legend: { display: false }
-          },
+          plugins: { legend: { display: false } },
           scales: {
             x: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.04)' } },
             y: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.06)' } }
@@ -1515,14 +1643,7 @@
             borderWidth: 0
           }]
         },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          cutout: '66%',
-          plugins: {
-            legend: { display: false }
-          }
-        }
+        options: { responsive: true, maintainAspectRatio: false, cutout: '66%', plugins: { legend: { display: false } } }
       });
 
       const legendEl = document.getElementById('categoryLegend');
@@ -1540,26 +1661,18 @@
     }
 
     function exportCSV() {
-      if (!entries.length) {
-        showToast('No records to export');
-        return;
-      }
-      const headers = [
-        'ID', 'Date', 'Category', 'Title', 'ModelName', 'Customer', 'Phone',
-        'BaseRevenue', 'GSTEnabled', 'GSTMode', 'GSTRate', 'GSTAmount', 'TotalBilled',
-        'MaterialCost', 'NetProfit', 'Notes'
-      ];
+      if (!entries.length) { showToast('No records to export'); return; }
+      const headers = ['ID','Date','Category','Title','ModelName','Customer','Phone','BaseRevenue','GSTEnabled','GSTMode','GSTRate','GSTAmount','TotalBilled','MaterialCost','NetProfit','Notes'];
       const rows = entries.map(e => {
         const f = computeEntryFinancials(e.amountCharged, e.materialCost, e.gstEnabled, e.gstMode, e.gstRate);
         return [
           e.id, e.date, e.category, e.title, e.modelName || '', e.clientName || '', e.clientPhone || '',
           f.baseRevenue.toFixed(2), e.gstEnabled ? 'Yes' : 'No', e.gstMode || '', e.gstRate || 0,
-          f.gstAmount.toFixed(2), f.totalBilled.toFixed(2), f.cost.toFixed(2), f.netProfit.toFixed(2),
-          e.notes || ''
+          f.gstAmount.toFixed(2), f.totalBilled.toFixed(2), f.cost.toFixed(2), f.netProfit.toFixed(2), e.notes || ''
         ].map(val => `"${String(val).replace(/"/g, '""')}"`).join(',');
       });
 
-      const csvContent = [headers.join(','), ...rows].join('\\n');
+      const csvContent = [headers.join(','), ...rows].join('\n');
       const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -1580,11 +1693,28 @@
       renderCharts(periodEntries);
     }
 
-    document.addEventListener('DOMContentLoaded', () => {
+    document.addEventListener('DOMContentLoaded', async () => {
       setWorkDateToToday();
-      loadEntries();
       updateLiveReceipt();
       renderAll();
+
+      if (!supabaseClient) {
+        document.getElementById('configWarning').classList.remove('hidden');
+        return;
+      }
+
+      const { data: { session } } = await supabaseClient.auth.getSession();
+      if (session?.user) {
+        currentUser = session.user;
+        await onAuthenticated();
+      }
+
+      supabaseClient.auth.onAuthStateChange((_event, session) => {
+        if (session?.user) {
+          currentUser = session.user;
+          document.getElementById('authModal').classList.add('hidden');
+        }
+      });
     });
   </script>
 </body>
