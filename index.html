@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>3D Printing Indore — Executive Financial Suite</title>
+  <title>3D Printing Indore — Executive Financial Suite (V3)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -19,13 +19,7 @@
             sans: ['Plus Jakarta Sans', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
             mono: ['JetBrains Mono', 'monospace'],
           },
-          colors: {
-            obsidian: '#050608',
-            carbon: '#0B0D12',
-            slateCard: '#10131C',
-          },
           boxShadow: {
-            glass: '0 24px 60px -15px rgba(0, 0, 0, 0.75), inset 0 1px 0 0 rgba(255, 255, 255, 0.08)',
             heroProfit: '0 24px 60px -12px rgba(16, 185, 129, 0.16), inset 0 1px 0 0 rgba(52, 211, 153, 0.22)',
             heroLoss: '0 24px 60px -12px rgba(244, 63, 94, 0.16), inset 0 1px 0 0 rgba(251, 113, 133, 0.22)',
           }
@@ -34,44 +28,32 @@
     }
   </script>
   <style>
-    :root {
-      color-scheme: dark;
-    }
+    :root { color-scheme: dark; }
     body {
       background-color: #050608;
       color: #F8FAFC;
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       overflow-x: hidden;
     }
-    .font-mono-num {
-      font-family: 'JetBrains Mono', monospace;
-      font-variant-numeric: tabular-nums;
-    }
+    .font-mono-num { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
     .ambient-bg {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
       background:
         radial-gradient(ellipse 65% 45% at 15% -5%, rgba(99, 102, 241, 0.11), transparent 70%),
         radial-gradient(ellipse 55% 40% at 85% 5%, rgba(16, 185, 129, 0.08), transparent 70%),
         radial-gradient(ellipse 50% 45% at 50% 100%, rgba(139, 92, 246, 0.06), transparent 75%);
     }
     .luxury-card {
-      background: linear-gradient(180deg, rgba(20, 24, 36, 0.86) 0%, rgba(11, 13, 18, 0.94) 100%);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+      background: linear-gradient(180deg, rgba(20, 24, 36, 0.86) 0%, rgba(11, 13, 18, 0.94) 11%, rgba(11, 13, 18, 0.94) 100%);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
       border: 1px solid rgba(255, 255, 255, 0.075);
       box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.7), inset 0 1px 0 0 rgba(255, 255, 255, 0.07);
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease;
     }
-    .luxury-card:hover {
-      border-color: rgba(255, 255, 255, 0.14);
-    }
+    .luxury-card:hover { border-color: rgba(255, 255, 255, 0.14); }
     .frosted-receipt {
       background: linear-gradient(160deg, rgba(255, 255, 255, 0.055) 0%, rgba(15, 18, 28, 0.78) 100%);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
+      backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
       border: 1px solid rgba(255, 255, 255, 0.11);
       box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.8), inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
     }
@@ -81,83 +63,32 @@
       color: #F8FAFC;
       transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
     }
-    .dark-input::placeholder {
-      color: #64748B;
-    }
+    .dark-input::placeholder { color: #64748B; }
     .dark-input:focus {
-      outline: none;
-      background: rgba(8, 10, 15, 0.95);
+      outline: none; background: rgba(8, 10, 15, 0.95);
       border-color: rgba(129, 140, 248, 0.65);
       box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.16);
     }
     .seg-active {
       background: linear-gradient(135deg, rgba(99, 102, 241, 0.26), rgba(139, 92, 246, 0.22));
-      color: #FFFFFF;
-      border-color: rgba(129, 140, 248, 0.5);
+      color: #FFFFFF; border-color: rgba(129, 140, 248, 0.5);
       box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.16), 0 4px 14px -4px rgba(99, 102, 241, 0.35);
     }
-    .seg-idle {
-      background: rgba(255, 255, 255, 0.025);
-      color: #94A3B8;
-      border-color: rgba(255, 255, 255, 0.065);
-    }
-    .seg-idle:hover {
-      background: rgba(255, 255, 255, 0.06);
-      color: #E2E8F0;
-    }
-    .pill-active {
-      background: #F8FAFC;
-      color: #050608;
-      box-shadow: 0 6px 20px -4px rgba(255, 255, 255, 0.28);
-    }
-    .pill-idle {
-      background: rgba(255, 255, 255, 0.03);
-      color: #94A3B8;
-      border: 1px solid rgba(255, 255, 255, 0.07);
-    }
-    .pill-idle:hover {
-      background: rgba(255, 255, 255, 0.07);
-      color: #F8FAFC;
-    }
-    .custom-scrollbar::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    .custom-scrollbar::-webkit-scrollbar-track {
-      background: rgba(255, 255, 255, 0.02);
-    }
-    .custom-scrollbar::-webkit-scrollbar-thumb {
-      background: rgba(255, 255, 255, 0.12);
-      border-radius: 9999px;
-    }
-    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-      background: rgba(255, 255, 255, 0.22);
-    }
+    .seg-idle { background: rgba(255, 255, 255, 0.025); color: #94A3B8; border-color: rgba(255, 255, 255, 0.065); }
+    .seg-idle:hover { background: rgba(255, 255, 255, 0.06); color: #E2E8F0; }
+    .pill-active { background: #F8FAFC; color: #050608; box-shadow: 0 6px 20px -4px rgba(255, 255, 255, 0.28); }
+    .pill-idle { background: rgba(255, 255, 255, 0.03); color: #94A3B8; border: 1px solid rgba(255, 255, 255, 0.07); }
+    .pill-idle:hover { background: rgba(255, 255, 255, 0.07); color: #F8FAFC; }
+    .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.02); }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.12); border-radius: 9999px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.22); }
     @media print {
-      body * {
-        visibility: hidden !important;
-      }
-      #invoiceModal, #invoiceModal * {
-        visibility: visible !important;
-      }
-      #invoiceModal {
-        position: fixed !important;
-        inset: 0 !important;
-        background: #FFFFFF !important;
-        padding: 0 !important;
-        overflow: visible !important;
-      }
-      .no-print {
-        display: none !important;
-      }
-      #printableInvoice {
-        box-shadow: none !important;
-        border: none !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        margin: 0 !important;
-        padding: 16px !important;
-      }
+      body * { visibility: hidden !important; }
+      #invoiceModal, #invoiceModal * { visibility: visible !important; }
+      #invoiceModal { position: fixed !important; inset: 0 !important; background: #FFFFFF !important; padding: 0 !important; overflow: visible !important; }
+      .no-print { display: none !important; }
+      #printableInvoice { box-shadow: none !important; border: none !important; width: 100% !important; max-width: 100% !important; margin: 0 !important; padding: 16px !important; }
     }
   </style>
 </head>
@@ -172,7 +103,7 @@
     </div>
   </div>
 
-  <!-- Supabase Auth Modal (Login / Sign Up) -->
+  <!-- Supabase Auth Modal -->
   <div id="authModal" class="fixed inset-0 z-[70] flex items-center justify-center bg-[#050608]/95 backdrop-blur-xl p-4">
     <div class="luxury-card rounded-3xl max-w-md w-full p-6 sm:p-8 border border-white/10">
       <div class="flex items-center gap-3 mb-6">
@@ -190,7 +121,7 @@
       </div>
 
       <div id="configWarning" class="hidden mb-4 p-3 rounded-xl bg-amber-500/10 border border-amber-400/25 text-xs text-amber-200 leading-relaxed">
-        <strong>Setup Required:</strong> Add your Supabase <code>URL</code> and <code>ANON KEY</code> in the code (<code>SUPABASE_URL</code> &amp; <code>SUPABASE_ANON_KEY</code>) to enable cloud sync.
+        <strong>Setup Required:</strong> Supabase SDK failed to load or URL/Key is missing.
       </div>
 
       <div class="flex gap-1 p-1 rounded-xl bg-white/[0.04] border border-white/[0.08] mb-5">
@@ -201,11 +132,11 @@
       <form id="authForm" onsubmit="handleAuthSubmit(event)" class="space-y-4">
         <div>
           <label for="authEmail" class="block text-xs font-semibold text-slate-300 mb-1.5">Email Address</label>
-          <input type="email" id="authEmail" required placeholder="you@example.com" class="dark-input w-full rounded-xl px-3.5 py-2.5 text-sm" />
+          <input type="email" id="authEmail" required autocomplete="email" placeholder="you@example.com" class="dark-input w-full rounded-xl px-3.5 py-2.5 text-sm" />
         </div>
         <div>
           <label for="authPassword" class="block text-xs font-semibold text-slate-300 mb-1.5">Password</label>
-          <input type="password" id="authPassword" required minlength="6" placeholder="••••••••" class="dark-input w-full rounded-xl px-3.5 py-2.5 text-sm" />
+          <input type="password" id="authPassword" required minlength="6" autocomplete="current-password" placeholder="••••••••" class="dark-input w-full rounded-xl px-3.5 py-2.5 text-sm" />
         </div>
         <div id="authError" class="hidden text-xs text-rose-300 bg-rose-500/10 border border-rose-500/20 rounded-xl px-3 py-2"></div>
         <button type="submit" id="authSubmitBtn" class="w-full py-3 px-4 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-indigo-500 via-violet-500 to-indigo-600 hover:from-indigo-400 hover:to-violet-500 shadow-lg shadow-indigo-500/25 transition cursor-pointer">
@@ -215,10 +146,9 @@
     </div>
   </div>
 
-  <!-- Top Luxury Navigation Bar -->
+  <!-- Top Bar -->
   <header class="sticky top-0 z-30 border-b border-white/[0.07] bg-[#050608]/80 backdrop-blur-2xl">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[68px] flex items-center justify-between gap-3">
-      <!-- Brand Identity -->
       <div class="flex items-center gap-3 min-w-0">
         <div class="relative w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 via-violet-500 to-emerald-400 p-[1px] shadow-lg shadow-indigo-500/20 shrink-0">
           <div class="w-full h-full rounded-[11px] bg-[#0B0D12] flex items-center justify-center">
@@ -230,15 +160,12 @@
         <div class="truncate">
           <div class="flex items-center gap-2">
             <h1 class="text-sm sm:text-base font-bold tracking-tight text-white truncate">3D Printing Indore</h1>
-            <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-indigo-500/15 text-indigo-300 border border-indigo-400/25">
-              Executive P&amp;L
-            </span>
+            <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-indigo-500/15 text-indigo-300 border border-indigo-400/25">V3 P&amp;L</span>
           </div>
           <p id="userEmailDisplay" class="text-[11px] text-slate-400 truncate">@3d_printing_indore • +919827476738</p>
         </div>
       </div>
 
-      <!-- Period Selector + Actions -->
       <div class="flex items-center gap-2 sm:gap-2.5">
         <div class="hidden xl:flex items-center gap-1 p-1 rounded-xl bg-white/[0.03] border border-white/[0.07]">
           <button type="button" id="quickThisMonth" onclick="selectQuickPeriod('this_month')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium transition pill-idle cursor-pointer">This Month</button>
@@ -246,37 +173,19 @@
           <button type="button" id="quickAllTime" onclick="selectQuickPeriod('all')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium transition pill-active cursor-pointer">All Time</button>
         </div>
 
-        <div class="relative">
-          <select id="monthFilter" onchange="handleMonthDropdownChange()" aria-label="Select Month"
-            class="dark-input appearance-none rounded-xl pl-3.5 pr-8 py-2 text-xs sm:text-sm font-medium cursor-pointer">
-            <option value="all">All Months</option>
-          </select>
-          <svg class="w-4 h-4 text-slate-400 pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
-          </svg>
-        </div>
+        <select id="monthFilter" onchange="handleMonthDropdownChange()" aria-label="Select Month" class="dark-input rounded-xl px-3 py-2 text-xs sm:text-sm font-medium cursor-pointer">
+          <option value="all">All Months</option>
+        </select>
 
-        <button type="button" onclick="exportCSV()"
-          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white/[0.04] hover:bg-white/[0.09] text-slate-200 border border-white/[0.09] transition cursor-pointer">
-          <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
-          </svg>
+        <button type="button" onclick="exportCSV()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white/[0.04] hover:bg-white/[0.09] text-slate-200 border border-white/[0.09] transition cursor-pointer">
           <span class="hidden sm:inline">Export CSV</span>
         </button>
 
-        <button type="button" onclick="clearAllData()" title="Clear All Records"
-          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 border border-rose-500/20 transition cursor-pointer">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
-          </svg>
+        <button type="button" onclick="clearAllData()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 border border-rose-500/20 transition cursor-pointer">
           <span class="hidden md:inline">Clear</span>
         </button>
 
-        <button type="button" onclick="handleSignOut()" title="Sign Out"
-          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white/[0.04] hover:bg-white/[0.1] text-slate-300 border border-white/[0.09] transition cursor-pointer">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
-          </svg>
+        <button type="button" onclick="handleSignOut()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white/[0.04] hover:bg-white/[0.1] text-slate-300 border border-white/[0.09] transition cursor-pointer">
           <span class="hidden md:inline">Logout</span>
         </button>
       </div>
@@ -284,135 +193,93 @@
   </header>
 
   <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
-
     <!-- Period Context Bar -->
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
       <div>
         <div class="flex items-center gap-2.5">
           <h2 id="periodHeading" class="text-xl sm:text-2xl font-bold tracking-tight text-white">All-Time Financial Overview</h2>
-          <span id="periodBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white/[0.06] text-slate-300 border border-white/[0.08]">
-            0 entries
-          </span>
+          <span id="periodBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white/[0.06] text-slate-300 border border-white/[0.08]">0 entries</span>
         </div>
-        <p id="periodSubtext" class="text-xs sm:text-sm text-slate-400 mt-0.5">
-          Cloud-synced ledger protected by Supabase Row Level Security.
-        </p>
-      </div>
-
-      <!-- Mobile Quick Period Pills -->
-      <div class="flex xl:hidden items-center gap-1.5 self-start sm:self-auto">
-        <button type="button" onclick="selectQuickPeriod('this_month')" class="px-3 py-1.5 rounded-xl text-xs font-medium transition pill-idle cursor-pointer">This Month</button>
-        <button type="button" onclick="selectQuickPeriod('last_month')" class="px-3 py-1.5 rounded-xl text-xs font-medium transition pill-idle cursor-pointer">Last Month</button>
-        <button type="button" onclick="selectQuickPeriod('all')" class="px-3 py-1.5 rounded-xl text-xs font-medium transition pill-active cursor-pointer">All Time</button>
+        <p id="periodSubtext" class="text-xs sm:text-sm text-slate-400 mt-0.5">Pending entries are excluded from Revenue, Cost, and Net Profit until marked Received.</p>
       </div>
     </div>
 
-    <!-- Executive KPI Bento Grid (5 Cards) -->
-    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-      <div class="luxury-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
-        <div class="flex items-center justify-between">
-          <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Base Revenue</span>
-          <span class="w-7 h-7 rounded-lg bg-sky-500/10 border border-sky-400/20 flex items-center justify-center text-sky-400">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-            </svg>
-          </span>
-        </div>
-        <div class="my-3">
-          <div id="kpiRevenue" class="font-mono-num text-xl sm:text-2xl font-bold tracking-tight text-white">₹0.00</div>
-          <p id="kpiGrossBilled" class="text-[11px] text-slate-400 mt-1 font-mono-num">Gross: ₹0.00</p>
-        </div>
-        <div class="pt-2.5 border-t border-white/[0.06] flex items-center justify-between text-[11px]">
+    <!-- KPI Grid (6 Cards) -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4">
+      <div class="luxury-card rounded-2xl p-4 sm:p-5">
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Received Rev</span>
+        <div id="kpiRevenue" class="font-mono-num text-xl sm:text-2xl font-bold text-white my-2">₹0.00</div>
+        <p id="kpiGrossBilled" class="text-[11px] text-slate-400 font-mono-num">Gross: ₹0.00</p>
+        <div class="pt-2.5 mt-2.5 border-t border-white/[0.06] flex items-center justify-between text-[11px]">
           <span class="text-slate-400">Entries</span>
           <span id="kpiOrderCount" class="font-mono-num font-semibold text-sky-300">0</span>
         </div>
       </div>
 
-      <div class="luxury-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
-        <div class="flex items-center justify-between">
-          <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Total Cost</span>
-          <span class="w-7 h-7 rounded-lg bg-amber-500/10 border border-amber-400/20 flex items-center justify-center text-amber-400">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
-            </svg>
-          </span>
+      <div class="luxury-card rounded-2xl p-4 sm:p-5 border-amber-400/20">
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-amber-300">Pending Amt</span>
+        <div id="kpiPendingAmt" class="font-mono-num text-xl sm:text-2xl font-bold text-amber-300 my-2">₹0.00</div>
+        <p id="kpiPendingCount" class="text-[11px] text-slate-400 font-mono-num">0 pending</p>
+        <div class="pt-2.5 mt-2.5 border-t border-white/[0.06] flex items-center justify-between text-[11px]">
+          <span class="text-slate-400">In Profit?</span>
+          <span class="font-semibold text-amber-300">Excluded</span>
         </div>
-        <div class="my-3">
-          <div id="kpiCost" class="font-mono-num text-xl sm:text-2xl font-bold tracking-tight text-white">₹0.00</div>
-          <p id="kpiCostRatioText" class="text-[11px] text-slate-400 mt-1 font-mono-num">0.0% of revenue</p>
-        </div>
-        <div class="pt-2.5 border-t border-white/[0.06]">
+      </div>
+
+      <div class="luxury-card rounded-2xl p-4 sm:p-5">
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Received Cost</span>
+        <div id="kpiCost" class="font-mono-num text-xl sm:text-2xl font-bold text-white my-2">₹0.00</div>
+        <p id="kpiCostRatioText" class="text-[11px] text-slate-400 font-mono-num">0.0% of received</p>
+        <div class="pt-2.5 mt-2.5 border-t border-white/[0.06]">
           <div class="w-full h-1.5 rounded-full bg-white/[0.06] overflow-hidden">
             <div id="kpiCostBar" class="h-full rounded-full bg-gradient-to-r from-amber-400 to-orange-500 transition-all duration-500" style="width: 0%"></div>
           </div>
         </div>
       </div>
 
-      <div id="heroProfitCard" class="luxury-card shadow-heroProfit rounded-2xl p-4 sm:p-5 flex flex-col justify-between relative overflow-hidden">
+      <div id="heroProfitCard" class="luxury-card shadow-heroProfit rounded-2xl p-4 sm:p-5">
         <div class="flex items-center justify-between gap-1">
           <span id="kpiProfitLabel" class="text-[11px] font-semibold uppercase tracking-wider text-emerald-300">Net Profit</span>
-          <span id="kpiMarginBadge" class="font-mono-num text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/25">
-            0.0%
-          </span>
+          <span id="kpiMarginBadge" class="font-mono-num text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/25">0.0%</span>
         </div>
-        <div class="my-3">
-          <div id="kpiNetProfit" class="font-mono-num text-xl sm:text-2xl font-extrabold tracking-tight text-emerald-400">₹0.00</div>
-          <div id="kpiPrevDelta" class="text-[11px] text-slate-400 mt-1 font-mono-num truncate">All-time view</div>
-        </div>
-        <div class="pt-2.5 border-t border-white/[0.07] flex items-center justify-between text-[11px]">
+        <div id="kpiNetProfit" class="font-mono-num text-xl sm:text-2xl font-extrabold text-emerald-400 my-2">₹0.00</div>
+        <div id="kpiPrevDelta" class="text-[11px] text-slate-400 font-mono-num truncate">Received only</div>
+        <div class="pt-2.5 mt-2.5 border-t border-white/[0.07] flex items-center justify-between text-[11px]">
           <span class="text-slate-400">Status</span>
           <span id="kpiStatusText" class="font-semibold text-emerald-300">Ready</span>
         </div>
       </div>
 
-      <div class="luxury-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between border-indigo-400/20">
-        <div class="flex items-center justify-between">
-          <span class="text-[11px] font-semibold uppercase tracking-wider text-indigo-300">Model Sale Profit</span>
-          <span class="w-7 h-7 rounded-lg bg-indigo-500/15 border border-indigo-400/25 flex items-center justify-center text-indigo-300">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
-            </svg>
-          </span>
-        </div>
-        <div class="my-3">
-          <div id="kpiModelProfit" class="font-mono-num text-xl sm:text-2xl font-bold tracking-tight text-indigo-300">₹0.00</div>
-          <p id="kpiModelRevText" class="text-[11px] text-slate-400 mt-1 font-mono-num">Rev: ₹0.00</p>
-        </div>
-        <div class="pt-2.5 border-t border-white/[0.06] flex items-center justify-between text-[11px]">
+      <div class="luxury-card rounded-2xl p-4 sm:p-5 border-indigo-400/20">
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-indigo-300">Model Sale Profit</span>
+        <div id="kpiModelProfit" class="font-mono-num text-xl sm:text-2xl font-bold text-indigo-300 my-2">₹0.00</div>
+        <p id="kpiModelRevText" class="text-[11px] text-slate-400 font-mono-num">Rev: ₹0.00</p>
+        <div class="pt-2.5 mt-2.5 border-t border-white/[0.06] flex items-center justify-between text-[11px]">
           <span class="text-slate-400">Model Sales</span>
-          <span id="kpiModelCount" class="font-mono-num font-semibold text-indigo-300">0 sold</span>
+          <span id="kpiModelCount" class="font-mono-num font-semibold text-indigo-300">0 paid</span>
         </div>
       </div>
 
-      <div class="luxury-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
-        <div class="flex items-center justify-between">
-          <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">GST Collected</span>
-          <span class="w-7 h-7 rounded-lg bg-violet-500/10 border border-violet-400/20 flex items-center justify-center text-violet-400">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z"/>
-            </svg>
-          </span>
-        </div>
-        <div class="my-3">
-          <div id="kpiGstTotal" class="font-mono-num text-xl sm:text-2xl font-bold tracking-tight text-white">₹0.00</div>
-          <p id="kpiGstSplit" class="text-[11px] text-slate-400 mt-1 font-mono-num truncate">CGST ₹0.00 • SGST ₹0.00</p>
-        </div>
-        <div class="pt-2.5 border-t border-white/[0.06] flex items-center justify-between text-[11px]">
+      <div class="luxury-card rounded-2xl p-4 sm:p-5">
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">GST Collected</span>
+        <div id="kpiGstTotal" class="font-mono-num text-xl sm:text-2xl font-bold text-white my-2">₹0.00</div>
+        <p id="kpiGstSplit" class="text-[11px] text-slate-400 font-mono-num truncate">CGST ₹0.00 • SGST ₹0.00</p>
+        <div class="pt-2.5 mt-2.5 border-t border-white/[0.06] flex items-center justify-between text-[11px]">
           <span class="text-slate-400">GST Billing</span>
-          <span class="font-medium text-violet-300">Optional</span>
+          <span class="font-medium text-violet-300">Received</span>
         </div>
       </div>
     </section>
 
-    <!-- Entry Studio + Live Frosted Receipt -->
+    <!-- Entry Form + Live Preview -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       <div class="lg:col-span-7 luxury-card rounded-2xl p-5 sm:p-6">
         <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-white/[0.07]">
           <div>
             <h3 class="text-base sm:text-lg font-bold text-white">New Work / Model Sale / Expense Entry</h3>
-            <p class="text-xs text-slate-400">Track 3D prints, model design sales, customer names, and optional GST.</p>
+            <p class="text-xs text-slate-400">Pending entries stay out of Net Profit until marked Received.</p>
           </div>
-          <span id="syncStatusBadge" class="inline-flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">
             <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
             Supabase Synced
           </span>
@@ -434,94 +301,70 @@
 
           <div class="grid grid-cols-1 sm:grid-cols-12 gap-3.5">
             <div class="sm:col-span-8">
-              <label for="workTitle" class="block text-xs font-semibold text-slate-300 mb-1.5">Work / Order / Expense Title *</label>
-              <input type="text" id="workTitle" required placeholder="e.g., STL Model Sale or Custom Lithophane Lamp"
-                class="dark-input w-full rounded-xl px-3.5 py-2.5 text-sm" />
+              <label for="workTitle" class="block text-xs font-semibold text-slate-300 mb-1.5">Title *</label>
+              <input type="text" id="workTitle" required placeholder="Auto-filled on category change" class="dark-input w-full rounded-xl px-3.5 py-2.5 text-sm" />
             </div>
             <div class="sm:col-span-4">
-              <label for="workDate" class="block text-xs font-semibold text-slate-300 mb-1.5">Date (Auto-Filled) *</label>
+              <label for="workDate" class="block text-xs font-semibold text-slate-300 mb-1.5">Date *</label>
               <input type="date" id="workDate" required class="dark-input w-full rounded-xl px-3.5 py-2.5 text-sm font-mono-num" />
             </div>
           </div>
 
-          <div id="modelFieldWrapper" class="rounded-xl p-3.5 bg-indigo-500/[0.06] border border-indigo-400/20">
-            <div class="flex items-center justify-between mb-1.5">
-              <label for="modelName" class="text-xs font-semibold text-indigo-200">
-                3D Model / Design Name <span id="modelHintTag" class="text-[10px] font-normal text-indigo-300/80">(Optional — great for Model Sales)</span>
-              </label>
-            </div>
-            <input type="text" id="modelName" placeholder="e.g., Parametric Rose Heart Box STL / Cafe Tissue Stand CAD"
-              class="dark-input w-full rounded-xl px-3.5 py-2 text-sm" />
+          <div class="rounded-xl p-3.5 bg-indigo-500/[0.06] border border-indigo-400/20">
+            <label for="modelName" class="block text-xs font-semibold text-indigo-200 mb-1.5">3D Model / Design Name</label>
+            <input type="text" id="modelName" placeholder="e.g., Parametric Rose Heart Box STL" class="dark-input w-full rounded-xl px-3.5 py-2 text-sm" />
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
             <div>
-              <label for="clientName" class="block text-xs font-semibold text-slate-300 mb-1.5">Customer / Client Name</label>
-              <input type="text" id="clientName" placeholder="e.g., Amit Verma"
-                class="dark-input w-full rounded-xl px-3.5 py-2.5 text-sm" />
+              <label for="clientName" class="block text-xs font-semibold text-slate-300 mb-1.5">Customer Name</label>
+              <input type="text" id="clientName" placeholder="e.g., Amit Verma" class="dark-input w-full rounded-xl px-3.5 py-2.5 text-sm" />
             </div>
             <div>
               <label for="clientPhone" class="block text-xs font-semibold text-slate-300 mb-1.5">WhatsApp Number</label>
-              <input type="tel" id="clientPhone" placeholder="e.g., 9827476738"
-                class="dark-input w-full rounded-xl px-3.5 py-2.5 text-sm font-mono-num" />
+              <input type="tel" id="clientPhone" placeholder="9827476738" class="dark-input w-full rounded-xl px-3.5 py-2.5 text-sm font-mono-num" />
+            </div>
+            <div>
+              <label for="paymentStatus" class="block text-xs font-semibold text-slate-300 mb-1.5">Payment Status</label>
+              <select id="paymentStatus" class="dark-input w-full rounded-xl px-3.5 py-2.5 text-sm cursor-pointer font-semibold">
+                <option value="Received">Received</option>
+                <option value="Pending">Pending</option>
+              </select>
             </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
               <label for="amountCharged" class="block text-xs font-semibold text-slate-300 mb-1.5">Amount Charged (₹) *</label>
-              <div class="relative">
-                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 font-mono-num text-sm text-slate-400">₹</span>
-                <input type="number" id="amountCharged" step="0.01" min="0" required oninput="updateLiveReceipt()" placeholder="0.00"
-                  class="dark-input w-full rounded-xl pl-8 pr-3.5 py-2.5 text-sm font-mono-num font-semibold" />
-              </div>
-              <p class="text-[11px] text-slate-400 mt-1">Enter 0 for pure expense entry</p>
+              <input type="number" id="amountCharged" step="0.01" min="0" required oninput="updateLiveReceipt()" placeholder="0.00" class="dark-input w-full rounded-xl px-3.5 py-2.5 text-sm font-mono-num font-semibold" />
             </div>
             <div>
               <label for="materialCost" class="block text-xs font-semibold text-slate-300 mb-1.5">Material / Design Cost (₹) *</label>
-              <div class="relative">
-                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 font-mono-num text-sm text-slate-400">₹</span>
-                <input type="number" id="materialCost" step="0.01" min="0" required oninput="updateLiveReceipt()" placeholder="0.00"
-                  class="dark-input w-full rounded-xl pl-8 pr-3.5 py-2.5 text-sm font-mono-num font-semibold" />
-              </div>
-              <p class="text-[11px] text-slate-400 mt-1">Filament, power, resin, or direct cost</p>
+              <input type="number" id="materialCost" step="0.01" min="0" required oninput="updateLiveReceipt()" placeholder="0.00" class="dark-input w-full rounded-xl px-3.5 py-2.5 text-sm font-mono-num font-semibold" />
             </div>
           </div>
 
           <div class="rounded-2xl p-4 bg-white/[0.025] border border-white/[0.07] space-y-3.5">
             <div class="flex items-center justify-between gap-3">
-              <div>
-                <div class="text-xs font-bold text-white flex items-center gap-2">
-                  <span>Include GST on This Entry</span>
-                  <span id="gstStatePill" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-white/10">
-                    OFF (Optional)
-                  </span>
-                </div>
-                <p class="text-[11px] text-slate-400 mt-0.5">Keep OFF for regular non-GST records; toggle ON to calculate CGST &amp; SGST.</p>
+              <div class="text-xs font-bold text-white flex items-center gap-2">
+                <span>Include GST</span>
+                <span id="gstStatePill" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-white/10">OFF</span>
               </div>
-
               <label class="relative inline-flex items-center cursor-pointer shrink-0">
                 <input type="checkbox" id="gstEnabled" onchange="toggleGstSection()" class="sr-only peer" />
-                <div class="w-11 h-6 bg-slate-700/80 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-500"></div>
+                <div class="w-11 h-6 bg-slate-700/80 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-500"></div>
               </label>
             </div>
 
             <div id="gstControlsPanel" class="hidden pt-3 border-t border-white/[0.07] grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <div>
-                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">GST Pricing Mode</label>
                 <input type="hidden" id="gstMode" value="exclusive" />
                 <div class="grid grid-cols-2 gap-1.5">
-                  <button type="button" data-mode="exclusive" onclick="setGstMode(this)" class="gst-mode-btn py-2 px-2.5 rounded-xl text-xs font-semibold border transition seg-active cursor-pointer">
-                    Exclusive (+GST)
-                  </button>
-                  <button type="button" data-mode="inclusive" onclick="setGstMode(this)" class="gst-mode-btn py-2 px-2.5 rounded-xl text-xs font-semibold border transition seg-idle cursor-pointer">
-                    Inclusive (In Amt)
-                  </button>
+                  <button type="button" data-mode="exclusive" onclick="setGstMode(this)" class="gst-mode-btn py-2 px-2.5 rounded-xl text-xs font-semibold border transition seg-active cursor-pointer">Exclusive</button>
+                  <button type="button" data-mode="inclusive" onclick="setGstMode(this)" class="gst-mode-btn py-2 px-2.5 rounded-xl text-xs font-semibold border transition seg-idle cursor-pointer">Inclusive</button>
                 </div>
               </div>
-
               <div>
-                <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">GST Slab</label>
                 <input type="hidden" id="gstRate" value="18" />
                 <div class="grid grid-cols-4 gap-1.5">
                   <button type="button" data-rate="0" onclick="setGstRate(this)" class="gst-rate-btn py-2 rounded-xl text-xs font-mono-num font-semibold border transition seg-idle cursor-pointer">0%</button>
@@ -535,21 +378,15 @@
 
           <div>
             <label for="workNotes" class="block text-xs font-semibold text-slate-300 mb-1.5">Notes (Optional)</label>
-            <input type="text" id="workNotes" placeholder="e.g., STL + STEP files delivered, PLA+ Matte Black"
-              class="dark-input w-full rounded-xl px-3.5 py-2.5 text-sm" />
+            <input type="text" id="workNotes" placeholder="e.g., STL + STEP files delivered" class="dark-input w-full rounded-xl px-3.5 py-2.5 text-sm" />
           </div>
 
-          <div class="pt-1 flex flex-col sm:flex-row items-center gap-3">
-            <button type="submit" id="saveBtn"
-              class="w-full sm:flex-1 py-3 px-5 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-indigo-500 via-violet-500 to-indigo-600 hover:from-indigo-400 hover:to-violet-500 shadow-lg shadow-indigo-500/25 transition cursor-pointer flex items-center justify-center gap-2">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
-              </svg>
-              <span>Save Record to Cloud Ledger</span>
+          <div class="flex flex-col sm:flex-row gap-3">
+            <button type="submit" id="saveBtn" class="w-full sm:flex-1 py-3 px-5 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-indigo-500 via-violet-500 to-indigo-600 hover:from-indigo-400 hover:to-violet-500 shadow-lg shadow-indigo-500/25 transition cursor-pointer">
+              Save Record to Cloud Ledger
             </button>
-            <button type="button" onclick="resetForm()"
-              class="w-full sm:w-auto py-3 px-4 rounded-xl font-medium text-xs sm:text-sm text-slate-300 bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] transition cursor-pointer">
-              Reset Form
+            <button type="button" onclick="resetForm()" class="py-3 px-4 rounded-xl font-medium text-xs sm:text-sm text-slate-300 bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] transition cursor-pointer">
+              Reset
             </button>
           </div>
         </form>
@@ -558,43 +395,18 @@
       <div class="lg:col-span-5 space-y-5">
         <div class="frosted-receipt rounded-2xl p-5 sm:p-6">
           <div class="flex items-center justify-between pb-3.5 border-b border-white/[0.09]">
-            <div>
-              <span class="text-[10px] font-bold uppercase tracking-widest text-indigo-300">Live Preview</span>
-              <h3 class="text-base font-bold text-white">Entry Profit &amp; Billing Breakdown</h3>
-            </div>
-            <span id="previewGstBadge" class="text-[11px] font-mono-num font-semibold px-2.5 py-1 rounded-lg bg-white/[0.06] text-slate-300 border border-white/10">
-              GST OFF
-            </span>
+            <h3 class="text-base font-bold text-white">Live Preview</h3>
+            <span id="previewGstBadge" class="text-[11px] font-mono-num font-semibold px-2.5 py-1 rounded-lg bg-white/[0.06] text-slate-300 border border-white/10">GST OFF</span>
           </div>
-
           <div class="py-4 space-y-2.5 text-xs sm:text-sm">
-            <div class="flex items-center justify-between">
-              <span class="text-slate-400">Base Revenue</span>
-              <span id="prevBaseRev" class="font-mono-num font-semibold text-white">₹0.00</span>
-            </div>
-
+            <div class="flex justify-between"><span class="text-slate-400">Base Revenue</span><span id="prevBaseRev" class="font-mono-num font-semibold text-white">₹0.00</span></div>
             <div id="prevGstBreakdown" class="hidden space-y-2 pl-3 border-l border-indigo-400/30">
-              <div class="flex items-center justify-between text-xs">
-                <span class="text-slate-400">CGST (<span id="prevCgstRate">9</span>%)</span>
-                <span id="prevCgstAmt" class="font-mono-num text-violet-300">₹0.00</span>
-              </div>
-              <div class="flex items-center justify-between text-xs">
-                <span class="text-slate-400">SGST (<span id="prevSgstRate">9</span>%)</span>
-                <span id="prevSgstAmt" class="font-mono-num text-violet-300">₹0.00</span>
-              </div>
+              <div class="flex justify-between text-xs"><span class="text-slate-400">CGST (<span id="prevCgstRate">9</span>%)</span><span id="prevCgstAmt" class="font-mono-num text-violet-300">₹0.00</span></div>
+              <div class="flex justify-between text-xs"><span class="text-slate-400">SGST (<span id="prevSgstRate">9</span>%)</span><span id="prevSgstAmt" class="font-mono-num text-violet-300">₹0.00</span></div>
             </div>
-
-            <div class="flex items-center justify-between">
-              <span class="text-slate-400">Total Billed Amount</span>
-              <span id="prevTotalBilled" class="font-mono-num font-semibold text-sky-300">₹0.00</span>
-            </div>
-
-            <div class="flex items-center justify-between">
-              <span class="text-slate-400">Material / Design Cost</span>
-              <span id="prevCost" class="font-mono-num font-medium text-amber-300">- ₹0.00</span>
-            </div>
+            <div class="flex justify-between"><span class="text-slate-400">Total Billed</span><span id="prevTotalBilled" class="font-mono-num font-semibold text-sky-300">₹0.00</span></div>
+            <div class="flex justify-between"><span class="text-slate-400">Cost</span><span id="prevCost" class="font-mono-num font-medium text-amber-300">- ₹0.00</span></div>
           </div>
-
           <div class="pt-4 border-t border-dashed border-white/[0.14] flex items-center justify-between">
             <div>
               <div id="prevProfitLabel" class="text-xs font-semibold uppercase tracking-wider text-emerald-300">Estimated Net Profit</div>
@@ -604,114 +416,64 @@
           </div>
         </div>
 
-        <div class="luxury-card rounded-2xl p-5 space-y-3.5">
-          <div class="flex items-center justify-between">
-            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-300">Business Health Telemetry</h4>
-            <span class="text-[11px] text-slate-400">Live Metrics</span>
+        <div class="luxury-card rounded-2xl p-5 grid grid-cols-2 gap-3">
+          <div class="p-3.5 rounded-xl bg-white/[0.025] border border-white/[0.06]">
+            <div class="text-[11px] text-slate-400">Avg. Order Value</div>
+            <div id="healthAvgOrder" class="font-mono-num text-base font-bold text-white mt-1">₹0.00</div>
           </div>
-
-          <div class="grid grid-cols-2 gap-3">
-            <div class="p-3.5 rounded-xl bg-white/[0.025] border border-white/[0.06]">
-              <div class="text-[11px] text-slate-400">Avg. Order Value</div>
-              <div id="healthAvgOrder" class="font-mono-num text-base font-bold text-white mt-1">₹0.00</div>
-            </div>
-            <div class="p-3.5 rounded-xl bg-white/[0.025] border border-white/[0.06]">
-              <div class="text-[11px] text-slate-400">Best Month</div>
-              <div id="healthBestMonth" class="font-mono-num text-sm font-bold text-emerald-300 mt-1 truncate">—</div>
-            </div>
+          <div class="p-3.5 rounded-xl bg-white/[0.025] border border-white/[0.06]">
+            <div class="text-[11px] text-slate-400">Best Month</div>
+            <div id="healthBestMonth" class="font-mono-num text-sm font-bold text-emerald-300 mt-1 truncate">—</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Dedicated Model Design Sales & Customer Profit Section -->
+    <!-- Model Sales Section -->
     <section class="luxury-card rounded-2xl p-5 sm:p-6 border-indigo-400/20">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-white/[0.07]">
-        <div>
-          <div class="flex items-center gap-2">
-            <h3 class="text-base sm:text-lg font-bold text-white">Model Design Sales &amp; Customer Profit</h3>
-            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-indigo-500/20 text-indigo-300 border border-indigo-400/30">
-              Model Sales
-            </span>
-          </div>
-          <p class="text-xs text-slate-400 mt-0.5">Dedicated view of model design sales, customer names, and profit per sale</p>
-        </div>
-        <div class="text-xs font-mono-num text-indigo-300">
-          Total Model Profit: <strong id="modelSectionTotalProfit" class="text-sm">₹0.00</strong>
-        </div>
+        <h3 class="text-base sm:text-lg font-bold text-white">Model Design Sales &amp; Customer Profit</h3>
+        <div class="text-xs font-mono-num text-indigo-300">Received Model Profit: <strong id="modelSectionTotalProfit" class="text-sm">₹0.00</strong></div>
       </div>
-
       <div class="overflow-x-auto custom-scrollbar mt-4">
         <table class="w-full text-left border-collapse min-w-[700px]">
           <thead>
             <tr class="border-b border-white/[0.08] text-[11px] font-bold uppercase tracking-wider text-slate-400">
               <th class="py-2.5 px-3">Date</th>
-              <th class="py-2.5 px-3">Customer Name</th>
+              <th class="py-2.5 px-3">Customer</th>
               <th class="py-2.5 px-3">Model / Design</th>
+              <th class="py-2.5 px-3">Status</th>
               <th class="py-2.5 px-3 text-right">Sale Amt</th>
               <th class="py-2.5 px-3 text-right">Cost</th>
-              <th class="py-2.5 px-3 text-right">Model Profit</th>
+              <th class="py-2.5 px-3 text-right">Profit</th>
             </tr>
           </thead>
           <tbody id="modelSalesBody" class="divide-y divide-white/[0.05] text-xs sm:text-sm"></tbody>
         </table>
       </div>
-
-      <div id="modelSalesEmpty" class="py-8 text-center text-xs text-slate-400">
-        No Model Sale records in this period yet. Select <strong class="text-indigo-300">Model Sale</strong> in the form above to track model sales and customer names separately.
-      </div>
+      <div id="modelSalesEmpty" class="py-6 text-center text-xs text-slate-400">No Model Sale records in this period yet.</div>
     </section>
 
-    <!-- Analytics Section -->
+    <!-- Charts -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
       <div class="lg:col-span-8 luxury-card rounded-2xl p-5 sm:p-6">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-          <div>
-            <h3 class="text-base sm:text-lg font-bold text-white">Month-over-Month Performance</h3>
-            <p class="text-xs text-slate-400">Base revenue, material cost, and net profit by month</p>
-          </div>
-          <div class="flex items-center gap-3 text-[11px] font-medium">
-            <span class="flex items-center gap-1.5 text-sky-300"><span class="w-2.5 h-2.5 rounded-sm bg-sky-400"></span>Revenue</span>
-            <span class="flex items-center gap-1.5 text-amber-300"><span class="w-2.5 h-2.5 rounded-sm bg-amber-400"></span>Cost</span>
-            <span class="flex items-center gap-1.5 text-emerald-300"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>Net Profit</span>
-          </div>
-        </div>
-        <div class="h-64 sm:h-72 relative">
-          <canvas id="trendChart"></canvas>
-        </div>
+        <h3 class="text-base sm:text-lg font-bold text-white mb-4">Month-over-Month Performance (Received Only)</h3>
+        <div class="h-64 sm:h-72 relative"><canvas id="trendChart"></canvas></div>
       </div>
-
       <div class="lg:col-span-4 luxury-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
-        <div>
-          <h3 class="text-base sm:text-lg font-bold text-white">Revenue by Category</h3>
-          <p class="text-xs text-slate-400 mb-4">Distribution across prints, model sales &amp; expenses</p>
-        </div>
-        <div class="h-52 relative flex items-center justify-center">
-          <canvas id="categoryChart"></canvas>
-        </div>
+        <h3 class="text-base sm:text-lg font-bold text-white mb-4">Revenue by Category</h3>
+        <div class="h-52 relative flex items-center justify-center"><canvas id="categoryChart"></canvas></div>
         <div id="categoryLegend" class="mt-4 space-y-1.5 text-xs max-h-28 overflow-y-auto custom-scrollbar"></div>
       </div>
     </section>
 
-    <!-- Full Ledger Table -->
+    <!-- Ledger Table -->
     <section class="luxury-card rounded-2xl p-5 sm:p-6">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-white/[0.07]">
-        <div>
-          <h3 class="text-base sm:text-lg font-bold text-white">Work &amp; Expense Ledger</h3>
-          <p class="text-xs text-slate-400">Click WhatsApp to message customer or Invoice to generate printable A4 bill</p>
-        </div>
-
-        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
-          <div class="relative">
-            <input type="text" id="searchQuery" oninput="renderAll()" placeholder="Search title, model, client..."
-              class="dark-input w-full sm:w-56 rounded-xl pl-9 pr-3.5 py-2 text-xs sm:text-sm" />
-            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"/>
-            </svg>
-          </div>
-
-          <select id="categoryFilter" onchange="renderAll()" aria-label="Filter by Category"
-            class="dark-input rounded-xl px-3.5 py-2 text-xs sm:text-sm font-medium cursor-pointer">
+        <h3 class="text-base sm:text-lg font-bold text-white">Work &amp; Expense Ledger</h3>
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <input type="text" id="searchQuery" oninput="renderAll()" placeholder="Search title, model, client..." class="dark-input w-full sm:w-56 rounded-xl px-3.5 py-2 text-xs sm:text-sm" />
+          <select id="categoryFilter" onchange="renderAll()" class="dark-input rounded-xl px-3.5 py-2 text-xs sm:text-sm font-medium cursor-pointer">
             <option value="all">All Categories</option>
             <option value="3D Print Order">3D Print Order</option>
             <option value="Model Sale">Model Sale</option>
@@ -731,6 +493,7 @@
               <th class="py-2.5 px-3">Category</th>
               <th class="py-2.5 px-3">Work / Model</th>
               <th class="py-2.5 px-3">Customer</th>
+              <th class="py-2.5 px-3">Payment</th>
               <th class="py-2.5 px-3 text-right">Base Rev</th>
               <th class="py-2.5 px-3 text-right">GST</th>
               <th class="py-2.5 px-3 text-right">Cost</th>
@@ -741,62 +504,45 @@
           <tbody id="ledgerBody" class="divide-y divide-white/[0.05] text-xs sm:text-sm"></tbody>
         </table>
       </div>
-
-      <div id="ledgerEmpty" class="py-10 text-center text-xs sm:text-sm text-slate-400">
-        No matching records found. Add your first entry above to get started.
-      </div>
+      <div id="ledgerEmpty" class="py-10 text-center text-xs sm:text-sm text-slate-400">No matching records found.</div>
     </section>
   </main>
 
-  <!-- Printable A4 Invoice Modal -->
+  <!-- Invoice Modal -->
   <div id="invoiceModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4 overflow-y-auto">
     <div id="printableInvoice" class="bg-white text-slate-900 rounded-2xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl my-auto">
       <div class="flex items-start justify-between gap-4 pb-5 border-b border-slate-200">
         <div>
-          <h2 class="text-xl font-extrabold tracking-tight text-slate-900">3D Printing Indore</h2>
-          <p class="text-xs text-slate-500 mt-0.5">Custom 3D Printing • 3D Modeling &amp; STL Sales • Indore, MP</p>
-          <p class="text-xs font-mono-num text-slate-500 mt-0.5">Contact: +919827476738 • Instagram: @3d_printing_indore</p>
+          <h2 class="text-xl font-extrabold text-slate-900">3D Printing Indore</h2>
+          <p class="text-xs text-slate-500">Contact: +919827476738 • Instagram: @3d_printing_indore</p>
         </div>
         <div class="text-right">
-          <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-slate-100 text-slate-700">Invoice / Slip</span>
-          <p id="invDate" class="text-xs font-mono-num text-slate-600 mt-1.5">—</p>
+          <span class="inline-block text-[11px] font-bold uppercase px-2.5 py-1 rounded bg-slate-100 text-slate-700">Invoice</span>
+          <p id="invDate" class="text-xs font-mono-num text-slate-600 mt-1">—</p>
         </div>
       </div>
-
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 py-4 border-b border-slate-200 text-xs">
         <div>
-          <div class="font-bold uppercase tracking-wider text-slate-400 text-[10px]">Billed To</div>
-          <div id="invCustomer" class="font-semibold text-slate-800 text-sm mt-0.5">Walk-in Customer</div>
-          <div id="invPhone" class="font-mono-num text-slate-500 mt-0.5"></div>
+          <div class="font-bold uppercase text-slate-400 text-[10px]">Billed To</div>
+          <div id="invCustomer" class="font-semibold text-slate-800 text-sm">Customer</div>
+          <div id="invPhone" class="font-mono-num text-slate-500"></div>
         </div>
         <div class="sm:text-right">
-          <div class="font-bold uppercase tracking-wider text-slate-400 text-[10px]">Category</div>
-          <div id="invCategory" class="font-semibold text-slate-800 text-sm mt-0.5">—</div>
-          <div id="invId" class="font-mono-num text-slate-400 mt-0.5"></div>
+          <div class="font-bold uppercase text-slate-400 text-[10px]">Category</div>
+          <div id="invCategory" class="font-semibold text-slate-800 text-sm">—</div>
+          <div id="invId" class="font-mono-num text-slate-400"></div>
         </div>
       </div>
-
       <div class="py-5">
-        <table class="w-full text-left border-collapse text-xs sm:text-sm">
-          <thead>
-            <tr class="border-b border-slate-200 text-[11px] font-bold uppercase text-slate-500">
-              <th class="py-2">Description</th>
-              <th class="py-2 text-right">Amount</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-slate-100">
-            <tr>
-              <td class="py-3">
-                <div id="invTitle" class="font-semibold text-slate-900">—</div>
-                <div id="invModel" class="text-xs text-indigo-700 mt-0.5"></div>
-                <div id="invNotes" class="text-xs text-slate-500 mt-0.5"></div>
-              </td>
-              <td id="invBaseRev" class="py-3 text-right font-mono-num font-semibold text-slate-900">₹0.00</td>
-            </tr>
-          </tbody>
-        </table>
-
-        <div class="mt-4 pt-4 border-t border-slate-200 space-y-1.5 text-xs sm:text-sm max-w-xs ml-auto">
+        <div class="flex justify-between items-start py-3 border-b border-slate-100">
+          <div>
+            <div id="invTitle" class="font-semibold text-slate-900">—</div>
+            <div id="invModel" class="text-xs text-indigo-700"></div>
+            <div id="invNotes" class="text-xs text-slate-500"></div>
+          </div>
+          <div id="invBaseRev" class="font-mono-num font-semibold text-slate-900">₹0.00</div>
+        </div>
+        <div class="mt-4 space-y-1.5 text-sm max-w-xs ml-auto">
           <div id="invGstRow" class="hidden justify-between text-slate-600">
             <span id="invGstLabel">GST</span>
             <span id="invGstAmt" class="font-mono-num">₹0.00</span>
@@ -807,34 +553,20 @@
           </div>
         </div>
       </div>
-
-      <div class="no-print pt-4 border-t border-slate-200 flex items-center justify-end gap-2.5">
-        <button type="button" onclick="closeInvoiceModal()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 cursor-pointer">
-          Close
-        </button>
-        <button type="button" onclick="window.print()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 cursor-pointer">
-          Print / Save PDF
-        </button>
+      <div class="no-print pt-4 border-t border-slate-200 flex justify-end gap-2.5">
+        <button type="button" onclick="closeInvoiceModal()" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 cursor-pointer">Close</button>
+        <button type="button" onclick="window.print()" class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 cursor-pointer">Print</button>
       </div>
     </div>
   </div>
 
   <script>
-    // =========================================================================
-    // SUPABASE CONFIGURATION — Replace these 2 values with your project details
-    // =========================================================================
     const SUPABASE_URL = 'https://birwhwmxewagifetoywa.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_pUPAjmPnhKOdPEEnkqZw7Q_vVG3bO4j';
-    // =========================================================================
 
-    const isConfigured =
-      SUPABASE_URL !== 'YOUR_SUPABASE_URL' &&
-      SUPABASE_ANON_KEY !== 'YOUR_SUPABASE_ANON_KEY' &&
-      SUPABASE_URL.startsWith('http');
-
-    const supabaseClient = isConfigured
-      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
-      : null;
+    const hasSupabaseSdk = Boolean(window.supabase && typeof window.supabase.createClient === 'function');
+    const isConfigured = hasSupabaseSdk && SUPABASE_URL.startsWith('http') && SUPABASE_ANON_KEY.length > 10;
+    const supabaseClient = isConfigured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
     let currentUser = null;
     let authMode = 'signin';
@@ -843,26 +575,31 @@
     let quickPeriod = 'all';
     let trendChartInstance = null;
     let categoryChartInstance = null;
+    let authListenerSubscribed = false;
+
+    const CATEGORY_TITLES = {
+      '3D Print Order': 'Custom 3D Print Order',
+      'Model Sale': 'STL Model Design Sale',
+      'Custom Modeling': 'CAD Modeling & Engineering',
+      'Filament / Resin': 'Filament / Resin Purchase',
+      'Machine / Parts': 'Printer Parts & Maintenance',
+      'Other': 'General Business Entry'
+    };
 
     function getLocalTodayISO() {
       const now = new Date();
-      const year = now.getFullYear();
-      const month = String(now.getMonth() + 1).padStart(2, '0');
-      const day = String(now.getDate()).padStart(2, '0');
-      return `${year}-${month}-${day}`;
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
     }
 
     function setWorkDateToToday() {
-      const dateInput = document.getElementById('workDate');
-      if (dateInput) dateInput.value = getLocalTodayISO();
+      const el = document.getElementById('workDate');
+      if (el) el.value = getLocalTodayISO();
     }
 
     function showToast(message, isError = false) {
       const toast = document.getElementById('toast');
-      const msgEl = document.getElementById('toastMsg');
-      const dotEl = document.getElementById('toastDot');
-      msgEl.textContent = message;
-      dotEl.className = isError
+      document.getElementById('toastMsg').textContent = message;
+      document.getElementById('toastDot').className = isError
         ? 'w-2 h-2 rounded-full bg-rose-400 shadow-[0_0_10px_#fb7185]'
         : 'w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]';
       toast.classList.remove('translate-y-20', 'opacity-0');
@@ -874,58 +611,65 @@
       }, 2800);
     }
 
-    // ========================== AUTH FUNCTIONS ==========================
+    function setCategory(btn) {
+      document.querySelectorAll('.cat-btn').forEach(b => {
+        b.classList.remove('seg-active'); b.classList.add('seg-idle');
+      });
+      btn.classList.remove('seg-idle'); btn.classList.add('seg-active');
+      const cat = btn.dataset.cat;
+      document.getElementById('workCategory').value = cat;
+
+      const titleInput = document.getElementById('workTitle');
+      const knownTitles = Object.values(CATEGORY_TITLES);
+      if (!titleInput.value.trim() || knownTitles.includes(titleInput.value.trim())) {
+        titleInput.value = CATEGORY_TITLES[cat] || '';
+      }
+    }
+
     function switchAuthTab(mode) {
       authMode = mode;
-      const signInBtn = document.getElementById('tabSignIn');
-      const signUpBtn = document.getElementById('tabSignUp');
-      const submitBtn = document.getElementById('authSubmitBtn');
-      const errEl = document.getElementById('authError');
-      errEl.classList.add('hidden');
+      document.getElementById('authError').classList.add('hidden');
+      document.getElementById('authSubmitBtn').textContent = mode === 'signin' ? 'Sign In' : 'Create Account';
+      document.getElementById('tabSignIn').className = `flex-1 py-2 rounded-lg text-xs font-semibold transition cursor-pointer ${mode === 'signin' ? 'pill-active' : 'pill-idle'}`;
+      document.getElementById('tabSignUp').className = `flex-1 py-2 rounded-lg text-xs font-semibold transition cursor-pointer ${mode === 'signup' ? 'pill-active' : 'pill-idle'}`;
+    }
 
-      if (mode === 'signin') {
-        signInBtn.classList.add('pill-active'); signInBtn.classList.remove('pill-idle');
-        signUpBtn.classList.add('pill-idle'); signUpBtn.classList.remove('pill-active');
-        submitBtn.textContent = 'Sign In';
-      } else {
-        signUpBtn.classList.add('pill-active'); signUpBtn.classList.remove('pill-idle');
-        signInBtn.classList.add('pill-idle'); signInBtn.classList.remove('pill-active');
-        submitBtn.textContent = 'Create Account';
-      }
+    function setAuthSubmitting(isSubmitting) {
+      const btn = document.getElementById('authSubmitBtn');
+      btn.disabled = isSubmitting;
+      btn.textContent = isSubmitting
+        ? (authMode === 'signin' ? 'Signing In...' : 'Creating Account...')
+        : (authMode === 'signin' ? 'Sign In' : 'Create Account');
     }
 
     async function handleAuthSubmit(e) {
       e.preventDefault();
-      const errEl = document.getElementById('authError');
-      errEl.classList.add('hidden');
-
       if (!supabaseClient) {
-        errEl.textContent = 'Please configure SUPABASE_URL and SUPABASE_ANON_KEY in index.html first.';
-        errEl.classList.remove('hidden');
+        showToast('Supabase client unavailable', true);
         return;
       }
-
       const email = document.getElementById('authEmail').value.trim();
       const password = document.getElementById('authPassword').value;
-      const btn = document.getElementById('authSubmitBtn');
-      const originalText = btn.textContent;
-      btn.disabled = true;
-      btn.textContent = 'Please wait...';
+      const errEl = document.getElementById('authError');
+      errEl.classList.add('hidden');
+      setAuthSubmitting(true);
 
       try {
         if (authMode === 'signin') {
           const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
           if (error) throw error;
           currentUser = data.user;
-          onAuthenticated();
+          await onAuthenticated();
+          showToast('Signed in');
         } else {
           const { data, error } = await supabaseClient.auth.signUp({ email, password });
           if (error) throw error;
           if (data.session) {
             currentUser = data.user;
-            onAuthenticated();
+            await onAuthenticated();
+            showToast('Account ready');
           } else {
-            showToast('Account created! Please check your email to confirm.');
+            showToast('Account created! Check email to confirm.');
             switchAuthTab('signin');
           }
         }
@@ -933,8 +677,7 @@
         errEl.textContent = err.message || 'Authentication failed';
         errEl.classList.remove('hidden');
       } finally {
-        btn.disabled = false;
-        btn.textContent = originalText;
+        setAuthSubmitting(false);
       }
     }
 
@@ -949,13 +692,13 @@
     }
 
     async function onAuthenticated() {
+      if (!currentUser) return;
       document.getElementById('authModal').classList.add('hidden');
       document.getElementById('userEmailDisplay').textContent = currentUser.email || '@3d_printing_indore';
       await loadEntries();
       renderAll();
     }
 
-    // ========================== SUPABASE DATA SYNC ==========================
     function mapRowToEntry(row) {
       return {
         id: row.id,
@@ -971,280 +714,179 @@
         gstMode: row.gst_mode || 'exclusive',
         gstRate: parseFloat(row.gst_rate) || 0,
         notes: row.notes || '',
+        paymentStatus: row.payment_status === 'Pending' ? 'Pending' : 'Received',
         createdAt: row.created_at || Date.now()
       };
     }
 
     async function loadEntries() {
       if (!supabaseClient || !currentUser) return;
-      try {
-        const { data, error } = await supabaseClient
-          .from('ledger')
-          .select('*')
-          .eq('user_id', currentUser.id)
-          .order('created_at', { ascending: false });
-        if (error) throw error;
-        entries = (data || []).map(mapRowToEntry);
-      } catch (err) {
-        showToast('Error loading data: ' + (err.message || 'Check RLS/table'), true);
+      const { data, error } = await supabaseClient
+        .from('ledger')
+        .select('*')
+        .eq('user_id', currentUser.id)
+        .order('created_at', { ascending: false });
+      if (error) {
+        showToast('Error loading data: ' + error.message, true);
+        return;
       }
+      entries = (data || []).map(mapRowToEntry);
     }
 
     async function addEntry(event) {
       event.preventDefault();
-      if (!supabaseClient || !currentUser) {
-        showToast('Please sign in first', true);
-        return;
-      }
+      if (!supabaseClient || !currentUser) return;
 
-      const title = document.getElementById('workTitle').value.trim();
-      const date = document.getElementById('workDate').value || getLocalTodayISO();
-      const category = document.getElementById('workCategory').value;
-      const modelName = document.getElementById('modelName').value.trim();
-      const clientName = document.getElementById('clientName').value.trim();
-      const clientPhone = document.getElementById('clientPhone').value.trim();
-      const amountCharged = parseFloat(document.getElementById('amountCharged').value) || 0;
-      const materialCost = parseFloat(document.getElementById('materialCost').value) || 0;
-      const gstEnabled = document.getElementById('gstEnabled').checked;
-      const gstMode = document.getElementById('gstMode').value;
-      const gstRate = parseFloat(document.getElementById('gstRate').value) || 0;
-      const notes = document.getElementById('workNotes').value.trim();
-
-      if (!title || !date) {
-        showToast('Please enter title and date', true);
-        return;
-      }
-
-      const recordId = 'TPI-' + Date.now().toString(36).toUpperCase();
       const payload = {
-        id: recordId,
+        id: 'TPI-' + Date.now().toString(36).toUpperCase(),
         user_id: currentUser.id,
-        title,
-        date,
-        category,
-        model_name: modelName,
-        client_name: clientName,
-        client_phone: clientPhone,
-        amount_charged: amountCharged,
-        material_cost: materialCost,
-        gst_enabled: gstEnabled,
-        gst_mode: gstMode,
-        gst_rate: gstRate,
-        notes
+        title: document.getElementById('workTitle').value.trim(),
+        date: document.getElementById('workDate').value || getLocalTodayISO(),
+        category: document.getElementById('workCategory').value,
+        model_name: document.getElementById('modelName').value.trim(),
+        client_name: document.getElementById('clientName').value.trim(),
+        client_phone: document.getElementById('clientPhone').value.trim(),
+        amount_charged: parseFloat(document.getElementById('amountCharged').value) || 0,
+        material_cost: parseFloat(document.getElementById('materialCost').value) || 0,
+        gst_enabled: document.getElementById('gstEnabled').checked,
+        gst_mode: document.getElementById('gstMode').value,
+        gst_rate: parseFloat(document.getElementById('gstRate').value) || 0,
+        payment_status: document.getElementById('paymentStatus').value,
+        notes: document.getElementById('workNotes').value.trim()
       };
 
-      const saveBtn = document.getElementById('saveBtn');
-      saveBtn.disabled = true;
-
-      try {
-        const { data, error } = await supabaseClient
-          .from('ledger')
-          .insert([payload])
-          .select()
-          .single();
-
-        if (error) throw error;
-        entries.unshift(mapRowToEntry(data));
-        resetForm(false);
-        renderAll();
-        showToast('Record saved to cloud ledger');
-      } catch (err) {
-        showToast('Save failed: ' + (err.message || 'Check ledger schema'), true);
-      } finally {
-        saveBtn.disabled = false;
+      const { data, error } = await supabaseClient.from('ledger').insert([payload]).select().single();
+      if (error) {
+        showToast('Save failed: ' + error.message, true);
+        return;
       }
+      entries.unshift(mapRowToEntry(data));
+      resetForm(false);
+      renderAll();
+      showToast('Saved to cloud ledger');
+    }
+
+    async function updatePaymentStatus(id, newStatus) {
+      if (!supabaseClient || !currentUser) return;
+      const { error } = await supabaseClient
+        .from('ledger')
+        .update({ payment_status: newStatus })
+        .eq('id', id)
+        .eq('user_id', currentUser.id);
+      if (error) {
+        showToast('Update failed: ' + error.message, true);
+        return;
+      }
+      const item = entries.find(e => e.id === id);
+      if (item) item.paymentStatus = newStatus;
+      renderAll();
+      showToast(`Marked as ${newStatus}`);
     }
 
     async function deleteEntry(id) {
       if (!supabaseClient || !currentUser) return;
-      try {
-        const { error } = await supabaseClient
-          .from('ledger')
-          .delete()
-          .eq('id', id)
-          .eq('user_id', currentUser.id);
-        if (error) throw error;
-        entries = entries.filter(item => item.id !== id);
-        renderAll();
-        showToast('Record deleted');
-      } catch (err) {
-        showToast('Delete failed: ' + (err.message || ''), true);
+      const { error } = await supabaseClient
+        .from('ledger')
+        .delete()
+        .eq('id', id)
+        .eq('user_id', currentUser.id);
+      if (error) {
+        showToast('Delete failed: ' + error.message, true);
+        return;
       }
+      entries = entries.filter(e => e.id !== id);
+      renderAll();
+      showToast('Record deleted');
     }
 
     async function clearAllData() {
-      if (!entries.length) {
-        showToast('Ledger is already empty');
+      if (!entries.length || !confirm('Delete all saved records?')) return;
+      const { error } = await supabaseClient.from('ledger').delete().eq('user_id', currentUser.id);
+      if (error) {
+        showToast('Clear failed: ' + error.message, true);
         return;
       }
-      if (!confirm('Are you sure you want to delete all your saved cloud records? This cannot be undone.')) return;
-      if (!supabaseClient || !currentUser) return;
-
-      try {
-        const { error } = await supabaseClient
-          .from('ledger')
-          .delete()
-          .eq('user_id', currentUser.id);
-        if (error) throw error;
-        entries = [];
-        selectedMonth = 'all';
-        quickPeriod = 'all';
-        renderAll();
-        showToast('All records cleared');
-      } catch (err) {
-        showToast('Clear failed: ' + (err.message || ''), true);
-      }
+      entries = [];
+      selectedMonth = 'all';
+      quickPeriod = 'all';
+      renderAll();
+      showToast('All records cleared');
     }
 
-    // ========================== FINANCIAL HELPERS ==========================
     function formatINR(num) {
       const val = Number.isFinite(num) ? num : 0;
-      const sign = val < 0 ? '-' : '';
-      const abs = Math.abs(val);
-      return sign + '₹' + abs.toLocaleString('en-IN', {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
-      });
+      return (val < 0 ? '-' : '') + '₹' + Math.abs(val).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     }
 
     function computeEntryFinancials(rawAmount, rawCost, gstEnabled, gstMode, gstRate) {
       const amount = Math.max(0, parseFloat(rawAmount) || 0);
       const cost = Math.max(0, parseFloat(rawCost) || 0);
-      const rate = gstEnabled ? (Math.max(0, parseFloat(gstRate) || 0)) : 0;
-
-      let baseRevenue = amount;
-      let gstAmount = 0;
-      let totalBilled = amount;
-
+      const rate = gstEnabled ? Math.max(0, parseFloat(gstRate) || 0) : 0;
+      let baseRevenue = amount, gstAmount = 0, totalBilled = amount;
       if (gstEnabled && rate > 0) {
         if (gstMode === 'inclusive') {
-          totalBilled = amount;
           baseRevenue = amount / (1 + rate / 100);
-          gstAmount = totalBilled - baseRevenue;
+          gstAmount = amount - baseRevenue;
         } else {
-          baseRevenue = amount;
-          gstAmount = baseRevenue * (rate / 100);
-          totalBilled = baseRevenue + gstAmount;
+          gstAmount = amount * (rate / 100);
+          totalBilled = amount + gstAmount;
         }
       }
-
-      const cgstAmount = gstAmount / 2;
-      const sgstAmount = gstAmount / 2;
       const netProfit = baseRevenue - cost;
       const marginPct = baseRevenue > 0 ? (netProfit / baseRevenue) * 100 : (netProfit < 0 ? -100 : 0);
-
-      return { baseRevenue, gstAmount, cgstAmount, sgstAmount, totalBilled, cost, netProfit, marginPct };
-    }
-
-    function setCategory(btn) {
-      document.querySelectorAll('.cat-btn').forEach(b => {
-        b.classList.remove('seg-active');
-        b.classList.add('seg-idle');
-      });
-      btn.classList.remove('seg-idle');
-      btn.classList.add('seg-active');
-      const cat = btn.dataset.cat;
-      document.getElementById('workCategory').value = cat;
-
-      const hint = document.getElementById('modelHintTag');
-      if (cat === 'Model Sale' || cat === 'Custom Modeling') {
-        hint.textContent = '(Recommended for Model / CAD tracking)';
-        hint.className = 'text-[10px] font-semibold text-indigo-300';
-      } else {
-        hint.textContent = '(Optional — great for Model Sales)';
-        hint.className = 'text-[10px] font-normal text-indigo-300/80';
-      }
+      return { baseRevenue, gstAmount, cgstAmount: gstAmount / 2, sgstAmount: gstAmount / 2, totalBilled, cost, netProfit, marginPct };
     }
 
     function toggleGstSection() {
       const enabled = document.getElementById('gstEnabled').checked;
-      const panel = document.getElementById('gstControlsPanel');
-      const pill = document.getElementById('gstStatePill');
-
-      if (enabled) {
-        panel.classList.remove('hidden');
-        pill.textContent = 'ON';
-        pill.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-400/30';
-      } else {
-        panel.classList.add('hidden');
-        pill.textContent = 'OFF (Optional)';
-        pill.className = 'text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-white/10';
-      }
+      document.getElementById('gstControlsPanel').classList.toggle('hidden', !enabled);
+      document.getElementById('gstStatePill').textContent = enabled ? 'ON' : 'OFF';
       updateLiveReceipt();
     }
 
     function setGstMode(btn) {
-      document.querySelectorAll('.gst-mode-btn').forEach(b => {
-        b.classList.remove('seg-active');
-        b.classList.add('seg-idle');
-      });
-      btn.classList.remove('seg-idle');
-      btn.classList.add('seg-active');
+      document.querySelectorAll('.gst-mode-btn').forEach(b => { b.classList.remove('seg-active'); b.classList.add('seg-idle'); });
+      btn.classList.remove('seg-idle'); btn.classList.add('seg-active');
       document.getElementById('gstMode').value = btn.dataset.mode;
       updateLiveReceipt();
     }
 
     function setGstRate(btn) {
-      document.querySelectorAll('.gst-rate-btn').forEach(b => {
-        b.classList.remove('seg-active');
-        b.classList.add('seg-idle');
-      });
-      btn.classList.remove('seg-idle');
-      btn.classList.add('seg-active');
+      document.querySelectorAll('.gst-rate-btn').forEach(b => { b.classList.remove('seg-active'); b.classList.add('seg-idle'); });
+      btn.classList.remove('seg-idle'); btn.classList.add('seg-active');
       document.getElementById('gstRate').value = btn.dataset.rate;
       updateLiveReceipt();
     }
 
     function updateLiveReceipt() {
-      const amount = document.getElementById('amountCharged').value;
-      const cost = document.getElementById('materialCost').value;
-      const gstEnabled = document.getElementById('gstEnabled').checked;
-      const gstMode = document.getElementById('gstMode').value;
-      const gstRate = parseFloat(document.getElementById('gstRate').value) || 0;
-
-      const fin = computeEntryFinancials(amount, cost, gstEnabled, gstMode, gstRate);
-
+      const fin = computeEntryFinancials(
+        document.getElementById('amountCharged').value,
+        document.getElementById('materialCost').value,
+        document.getElementById('gstEnabled').checked,
+        document.getElementById('gstMode').value,
+        document.getElementById('gstRate').value
+      );
+      const enabled = document.getElementById('gstEnabled').checked;
+      const rate = parseFloat(document.getElementById('gstRate').value) || 0;
+      document.getElementById('previewGstBadge').textContent = enabled ? `GST ${rate}%` : 'GST OFF';
       document.getElementById('prevBaseRev').textContent = formatINR(fin.baseRevenue);
       document.getElementById('prevTotalBilled').textContent = formatINR(fin.totalBilled);
       document.getElementById('prevCost').textContent = '- ' + formatINR(fin.cost);
-
-      const badge = document.getElementById('previewGstBadge');
+      document.getElementById('prevNetProfit').textContent = formatINR(fin.netProfit);
+      document.getElementById('prevMarginText').textContent = `${fin.marginPct.toFixed(1)}% margin`;
       const gstBox = document.getElementById('prevGstBreakdown');
-      if (gstEnabled) {
-        badge.textContent = `${gstRate}% ${gstMode.toUpperCase()}`;
-        badge.className = 'text-[11px] font-mono-num font-semibold px-2.5 py-1 rounded-lg bg-indigo-500/20 text-indigo-300 border border-indigo-400/30';
-        gstBox.classList.remove('hidden');
-        const halfRate = (gstRate / 2).toFixed(gstRate % 2 === 0 ? 0 : 1);
-        document.getElementById('prevCgstRate').textContent = halfRate;
-        document.getElementById('prevSgstRate').textContent = halfRate;
+      gstBox.classList.toggle('hidden', !enabled);
+      if (enabled) {
+        const half = (rate / 2).toFixed(1).replace(/\.0$/, '');
+        document.getElementById('prevCgstRate').textContent = half;
+        document.getElementById('prevSgstRate').textContent = half;
         document.getElementById('prevCgstAmt').textContent = formatINR(fin.cgstAmount);
         document.getElementById('prevSgstAmt').textContent = formatINR(fin.sgstAmount);
-      } else {
-        badge.textContent = 'GST OFF';
-        badge.className = 'text-[11px] font-mono-num font-semibold px-2.5 py-1 rounded-lg bg-white/[0.06] text-slate-300 border border-white/10';
-        gstBox.classList.add('hidden');
-      }
-
-      const profitEl = document.getElementById('prevNetProfit');
-      const labelEl = document.getElementById('prevProfitLabel');
-      const marginEl = document.getElementById('prevMarginText');
-
-      profitEl.textContent = formatINR(fin.netProfit);
-      marginEl.textContent = `${fin.marginPct.toFixed(1)}% margin`;
-
-      if (fin.netProfit < 0) {
-        labelEl.textContent = 'Estimated Net Loss';
-        labelEl.className = 'text-xs font-semibold uppercase tracking-wider text-rose-300';
-        profitEl.className = 'font-mono-num text-2xl font-extrabold text-rose-400';
-      } else {
-        labelEl.textContent = 'Estimated Net Profit';
-        labelEl.className = 'text-xs font-semibold uppercase tracking-wider text-emerald-300';
-        profitEl.className = 'font-mono-num text-2xl font-extrabold text-emerald-400';
       }
     }
 
     function resetForm(showMsg = true) {
-      document.getElementById('workTitle').value = '';
+      document.getElementById('workTitle').value = CATEGORY_TITLES[document.getElementById('workCategory').value] || '';
       setWorkDateToToday();
       document.getElementById('modelName').value = '';
       document.getElementById('clientName').value = '';
@@ -1253,329 +895,211 @@
       document.getElementById('materialCost').value = '';
       document.getElementById('workNotes').value = '';
       document.getElementById('gstEnabled').checked = false;
+      document.getElementById('paymentStatus').value = 'Received';
       toggleGstSection();
       updateLiveReceipt();
       if (showMsg) showToast('Form reset');
     }
 
-    function getMonthKey(dateStr) {
-      return (dateStr || '').slice(0, 7);
-    }
-
+    function getMonthKey(d) { return (d || '').slice(0, 7); }
     function formatMonthLabel(ym) {
-      if (!ym || !/^\d{4}-\d{2}$/.test(ym)) return ym || '—';
+      if (!/^\d{4}-\d{2}$/.test(ym)) return ym || '—';
       const [y, m] = ym.split('-').map(Number);
-      const d = new Date(y, m - 1, 1);
-      return d.toLocaleDateString('en-IN', { month: 'short', year: 'numeric' });
+      return new Date(y, m - 1, 1).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' });
     }
-
-    function getRelativeMonthKey(offsetMonths) {
+    function getRelativeMonthKey(offset) {
       const now = new Date();
-      const d = new Date(now.getFullYear(), now.getMonth() + offsetMonths, 1);
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, '0');
-      return `${y}-${m}`;
+      const d = new Date(now.getFullYear(), now.getMonth() + offset, 1);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
     }
-
     function selectQuickPeriod(mode) {
       quickPeriod = mode;
-      if (mode === 'this_month') selectedMonth = getRelativeMonthKey(0);
-      else if (mode === 'last_month') selectedMonth = getRelativeMonthKey(-1);
-      else selectedMonth = 'all';
-      syncPeriodButtons();
+      selectedMonth = mode === 'this_month' ? getRelativeMonthKey(0) : mode === 'last_month' ? getRelativeMonthKey(-1) : 'all';
       renderAll();
     }
-
     function handleMonthDropdownChange() {
-      const val = document.getElementById('monthFilter').value;
-      selectedMonth = val;
-      if (val === 'all') quickPeriod = 'all';
-      else if (val === getRelativeMonthKey(0)) quickPeriod = 'this_month';
-      else if (val === getRelativeMonthKey(-1)) quickPeriod = 'last_month';
-      else quickPeriod = 'custom';
-      syncPeriodButtons();
+      selectedMonth = document.getElementById('monthFilter').value;
+      quickPeriod = 'custom';
       renderAll();
     }
-
-    function syncPeriodButtons() {
-      const map = { this_month: 'quickThisMonth', last_month: 'quickLastMonth', all: 'quickAllTime' };
+    function syncQuickButtons() {
+      const map = {
+        this_month: 'quickThisMonth',
+        last_month: 'quickLastMonth',
+        all: 'quickAllTime'
+      };
       Object.entries(map).forEach(([key, id]) => {
         const el = document.getElementById(id);
         if (!el) return;
-        if (quickPeriod === key) {
-          el.classList.remove('pill-idle'); el.classList.add('pill-active');
-        } else {
-          el.classList.remove('pill-active'); el.classList.add('pill-idle');
-        }
+        const active = quickPeriod === key || (quickPeriod !== 'custom' && selectedMonth === 'all' && key === 'all');
+        el.className = `px-2.5 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer ${active ? 'pill-active' : 'pill-idle'}`;
       });
     }
-
     function populateMonthFilter() {
       const select = document.getElementById('monthFilter');
-      const monthsSet = new Set();
-      entries.forEach(e => {
-        const mk = getMonthKey(e.date);
-        if (mk) monthsSet.add(mk);
-      });
-      const sortedMonths = Array.from(monthsSet).sort().reverse();
-
-      select.innerHTML = '<option value="all">All Months</option>';
-      sortedMonths.forEach(mk => {
-        const opt = document.createElement('option');
-        opt.value = mk;
-        opt.textContent = formatMonthLabel(mk);
-        select.appendChild(opt);
-      });
-
-      if (selectedMonth !== 'all' && !sortedMonths.includes(selectedMonth)) {
-        const opt = document.createElement('option');
-        opt.value = selectedMonth;
-        opt.textContent = formatMonthLabel(selectedMonth);
-        select.appendChild(opt);
-      }
-      select.value = selectedMonth;
+      const months = Array.from(new Set(entries.map(e => getMonthKey(e.date)).filter(Boolean))).sort().reverse();
+      select.innerHTML = '<option value="all">All Months</option>' + months.map(m => `<option value="${m}">${formatMonthLabel(m)}</option>`).join('');
+      select.value = months.includes(selectedMonth) || selectedMonth === 'all' ? selectedMonth : 'all';
+      selectedMonth = select.value;
+    }
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
     }
 
-    function getPeriodFilteredEntries() {
-      if (selectedMonth === 'all') return entries;
-      return entries.filter(e => getMonthKey(e.date) === selectedMonth);
-    }
+    function renderAll() {
+      populateMonthFilter();
+      syncQuickButtons();
 
-    function getTableFilteredEntries(baseList) {
+      document.getElementById('periodHeading').textContent = selectedMonth === 'all'
+        ? 'All-Time Financial Overview'
+        : `${formatMonthLabel(selectedMonth)} Financial Overview`;
+
+      const periodEntries = selectedMonth === 'all' ? entries : entries.filter(e => getMonthKey(e.date) === selectedMonth);
       const q = (document.getElementById('searchQuery').value || '').trim().toLowerCase();
-      const cat = document.getElementById('categoryFilter').value;
+      const catFilter = document.getElementById('categoryFilter').value;
+      const tableEntries = periodEntries.filter(e =>
+        (catFilter === 'all' || e.category === catFilter) &&
+        (!q || `${e.title} ${e.modelName} ${e.clientName} ${e.notes}`.toLowerCase().includes(q))
+      );
 
-      return baseList.filter(e => {
-        const catMatch = cat === 'all' || e.category === cat;
-        if (!catMatch) return false;
-        if (!q) return true;
-        const hay = `${e.title} ${e.modelName || ''} ${e.clientName || ''} ${e.category} ${e.notes || ''}`.toLowerCase();
-        return hay.includes(q);
-      });
-    }
+      let rev = 0, billed = 0, pendingAmt = 0, pendingCount = 0, paidCount = 0;
+      let cost = 0, gst = 0, cgst = 0, sgst = 0;
+      let modelProfit = 0, modelRev = 0, modelCount = 0;
 
-    function renderKPIs(periodEntries) {
-      let baseRevenue = 0, grossBilled = 0, totalCost = 0, gstTotal = 0, cgstTotal = 0, sgstTotal = 0;
-      let modelProfit = 0, modelRevenue = 0, modelCount = 0;
-
+      // Pending entries are excluded from revenue, cost, GST, and profit until payment is received.
       periodEntries.forEach(e => {
-        const fin = computeEntryFinancials(e.amountCharged, e.materialCost, e.gstEnabled, e.gstMode, e.gstRate);
-        baseRevenue += fin.baseRevenue;
-        grossBilled += fin.totalBilled;
-        totalCost += fin.cost;
-        gstTotal += fin.gstAmount;
-        cgstTotal += fin.cgstAmount;
-        sgstTotal += fin.sgstAmount;
-        if (e.category === 'Model Sale') {
-          modelProfit += fin.netProfit;
-          modelRevenue += fin.baseRevenue;
-          modelCount += 1;
+        const f = computeEntryFinancials(e.amountCharged, e.materialCost, e.gstEnabled, e.gstMode, e.gstRate);
+        if (e.paymentStatus === 'Received') {
+          paidCount++;
+          rev += f.baseRevenue;
+          billed += f.totalBilled;
+          cost += f.cost;
+          gst += f.gstAmount;
+          cgst += f.cgstAmount;
+          sgst += f.sgstAmount;
+          if (e.category === 'Model Sale') {
+            modelProfit += f.netProfit;
+            modelRev += f.baseRevenue;
+            modelCount++;
+          }
+        } else {
+          pendingAmt += f.totalBilled;
+          pendingCount++;
         }
       });
 
-      const netProfit = baseRevenue - totalCost;
-      const marginPct = baseRevenue > 0 ? (netProfit / baseRevenue) * 100 : (netProfit < 0 ? -100 : 0);
-      const costRatio = baseRevenue > 0 ? Math.min(100, (totalCost / baseRevenue) * 100) : (totalCost > 0 ? 100 : 0);
+      const net = rev - cost;
+      const marginPct = rev > 0 ? (net / rev) * 100 : (net < 0 ? -100 : 0);
+      const costRatio = rev > 0 ? Math.min(100, (cost / rev) * 100) : (cost > 0 ? 100 : 0);
 
-      document.getElementById('kpiRevenue').textContent = formatINR(baseRevenue);
-      document.getElementById('kpiGrossBilled').textContent = `Gross: ${formatINR(grossBilled)}`;
-      document.getElementById('kpiOrderCount').textContent = String(periodEntries.length);
+      document.getElementById('periodBadge').textContent = `${periodEntries.length} entries (${paidCount} paid)`;
+      document.getElementById('kpiRevenue').textContent = formatINR(rev);
+      document.getElementById('kpiGrossBilled').textContent = `Gross: ${formatINR(billed)}`;
+      document.getElementById('kpiOrderCount').textContent = String(paidCount);
 
-      document.getElementById('kpiCost').textContent = formatINR(totalCost);
-      document.getElementById('kpiCostRatioText').textContent = `${costRatio.toFixed(1)}% of revenue`;
+      document.getElementById('kpiPendingAmt').textContent = formatINR(pendingAmt);
+      document.getElementById('kpiPendingCount').textContent = `${pendingCount} pending`;
+
+      document.getElementById('kpiCost').textContent = formatINR(cost);
+      document.getElementById('kpiCostRatioText').textContent = `${costRatio.toFixed(1)}% of received`;
       document.getElementById('kpiCostBar').style.width = `${costRatio}%`;
 
       const heroCard = document.getElementById('heroProfitCard');
-      const profitLabel = document.getElementById('kpiProfitLabel');
-      const netProfitEl = document.getElementById('kpiNetProfit');
-      const marginBadge = document.getElementById('kpiMarginBadge');
-      const statusText = document.getElementById('kpiStatusText');
-
-      netProfitEl.textContent = formatINR(netProfit);
-      marginBadge.textContent = `${marginPct.toFixed(1)}%`;
-
-      if (netProfit < 0) {
+      const netEl = document.getElementById('kpiNetProfit');
+      const statusEl = document.getElementById('kpiStatusText');
+      netEl.textContent = formatINR(net);
+      document.getElementById('kpiMarginBadge').textContent = `${marginPct.toFixed(1)}%`;
+      if (net < 0) {
         heroCard.classList.remove('shadow-heroProfit'); heroCard.classList.add('shadow-heroLoss');
-        profitLabel.textContent = 'Net Loss';
-        profitLabel.className = 'text-[11px] font-semibold uppercase tracking-wider text-rose-300';
-        netProfitEl.className = 'font-mono-num text-xl sm:text-2xl font-extrabold tracking-tight text-rose-400';
-        marginBadge.className = 'font-mono-num text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-300 border border-rose-400/25';
-        statusText.textContent = 'Deficit';
-        statusText.className = 'font-semibold text-rose-300';
+        netEl.className = 'font-mono-num text-xl sm:text-2xl font-extrabold text-rose-400 my-2';
+        statusEl.className = 'font-semibold text-rose-300'; statusEl.textContent = 'Net Loss';
       } else {
         heroCard.classList.remove('shadow-heroLoss'); heroCard.classList.add('shadow-heroProfit');
-        profitLabel.textContent = 'Net Profit';
-        profitLabel.className = 'text-[11px] font-semibold uppercase tracking-wider text-emerald-300';
-        netProfitEl.className = 'font-mono-num text-xl sm:text-2xl font-extrabold tracking-tight text-emerald-400';
-        marginBadge.className = 'font-mono-num text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/25';
-        statusText.textContent = periodEntries.length ? 'Profitable' : 'Ready';
-        statusText.className = 'font-semibold text-emerald-300';
+        netEl.className = 'font-mono-num text-xl sm:text-2xl font-extrabold text-emerald-400 my-2';
+        statusEl.className = 'font-semibold text-emerald-300'; statusEl.textContent = 'Profitable';
       }
 
       document.getElementById('kpiModelProfit').textContent = formatINR(modelProfit);
-      document.getElementById('kpiModelRevText').textContent = `Rev: ${formatINR(modelRevenue)}`;
-      document.getElementById('kpiModelCount').textContent = `${modelCount} sold`;
+      document.getElementById('kpiModelRevText').textContent = `Rev: ${formatINR(modelRev)}`;
+      document.getElementById('kpiModelCount').textContent = `${modelCount} paid`;
 
-      document.getElementById('kpiGstTotal').textContent = formatINR(gstTotal);
-      document.getElementById('kpiGstSplit').textContent = `CGST ${formatINR(cgstTotal)} • SGST ${formatINR(sgstTotal)}`;
+      document.getElementById('kpiGstTotal').textContent = formatINR(gst);
+      document.getElementById('kpiGstSplit').textContent = `CGST ${formatINR(cgst)} • SGST ${formatINR(sgst)}`;
+      document.getElementById('healthAvgOrder').textContent = formatINR(paidCount ? rev / paidCount : 0);
 
-      const heading = document.getElementById('periodHeading');
-      const badge = document.getElementById('periodBadge');
-      const subtext = document.getElementById('periodSubtext');
-      const prevDelta = document.getElementById('kpiPrevDelta');
-
-      badge.textContent = `${periodEntries.length} ${periodEntries.length === 1 ? 'entry' : 'entries'}`;
-
-      if (selectedMonth === 'all') {
-        heading.textContent = 'All-Time Financial Overview';
-        subtext.textContent = periodEntries.length
-          ? 'Showing combined performance across all recorded months.'
-          : 'Cloud-synced ledger ready — add a 3D print order, model sale, or expense below.';
-        prevDelta.textContent = 'All-time view';
-      } else {
-        heading.textContent = `${formatMonthLabel(selectedMonth)} Overview`;
-        subtext.textContent = `Filtered performance for ${formatMonthLabel(selectedMonth)}.`;
-        const [y, m] = selectedMonth.split('-').map(Number);
-        const prevDate = new Date(y, m - 2, 1);
-        const prevKey = `${prevDate.getFullYear()}-${String(prevDate.getMonth() + 1).padStart(2, '0')}`;
-        const prevEntries = entries.filter(e => getMonthKey(e.date) === prevKey);
-        const prevProfit = prevEntries.reduce((acc, e) => {
-          const f = computeEntryFinancials(e.amountCharged, e.materialCost, e.gstEnabled, e.gstMode, e.gstRate);
-          return acc + f.netProfit;
-        }, 0);
-        const diff = netProfit - prevProfit;
-        prevDelta.textContent = `${diff >= 0 ? '+' : ''}${formatINR(diff)} vs ${formatMonthLabel(prevKey)}`;
-      }
-
-      const avgOrder = periodEntries.length ? baseRevenue / periodEntries.length : 0;
-      document.getElementById('healthAvgOrder').textContent = formatINR(avgOrder);
-
-      const byMonth = {};
+      const monthProfitMap = {};
       entries.forEach(e => {
+        if (e.paymentStatus !== 'Received') return;
         const mk = getMonthKey(e.date);
         if (!mk) return;
         const f = computeEntryFinancials(e.amountCharged, e.materialCost, e.gstEnabled, e.gstMode, e.gstRate);
-        byMonth[mk] = (byMonth[mk] || 0) + f.netProfit;
+        monthProfitMap[mk] = (monthProfitMap[mk] || 0) + f.netProfit;
       });
-      const monthKeys = Object.keys(byMonth);
-      if (monthKeys.length) {
-        const bestKey = monthKeys.reduce((a, b) => (byMonth[a] >= byMonth[b] ? a : b));
-        document.getElementById('healthBestMonth').textContent = `${formatMonthLabel(bestKey)} (${formatINR(byMonth[bestKey])})`;
-      } else {
-        document.getElementById('healthBestMonth').textContent = '—';
-      }
-    }
-
-    function renderModelSalesSection(periodEntries) {
-      const tbody = document.getElementById('modelSalesBody');
-      const emptyEl = document.getElementById('modelSalesEmpty');
-      const totalEl = document.getElementById('modelSectionTotalProfit');
+      const bestMonthEntry = Object.entries(monthProfitMap).sort((a, b) => b[1] - a[1])[0];
+      document.getElementById('healthBestMonth').textContent = bestMonthEntry
+        ? `${formatMonthLabel(bestMonthEntry[0])} (${formatINR(bestMonthEntry[1])})`
+        : '—';
 
       const modelRows = periodEntries.filter(e => e.category === 'Model Sale');
-      let sumProfit = 0;
-
-      tbody.innerHTML = '';
-      modelRows.forEach(e => {
-        const fin = computeEntryFinancials(e.amountCharged, e.materialCost, e.gstEnabled, e.gstMode, e.gstRate);
-        sumProfit += fin.netProfit;
-        const tr = document.createElement('tr');
-        tr.className = 'hover:bg-white/[0.025] transition';
-        tr.innerHTML = `
-          <td class="py-3 px-3 font-mono-num text-slate-300 whitespace-nowrap">${escapeHtml(e.date)}</td>
-          <td class="py-3 px-3 text-white font-medium">${escapeHtml(e.clientName || '—')}</td>
+      document.getElementById('modelSectionTotalProfit').textContent = formatINR(modelProfit);
+      document.getElementById('modelSalesEmpty').classList.toggle('hidden', modelRows.length > 0);
+      document.getElementById('modelSalesBody').innerHTML = modelRows.map(e => {
+        const f = computeEntryFinancials(e.amountCharged, e.materialCost, e.gstEnabled, e.gstMode, e.gstRate);
+        const isPaid = e.paymentStatus === 'Received';
+        return `<tr>
+          <td class="py-3 px-3 font-mono-num">${escapeHtml(e.date)}</td>
+          <td class="py-3 px-3">${escapeHtml(e.clientName || '—')}</td>
           <td class="py-3 px-3 text-indigo-200">${escapeHtml(e.modelName || e.title)}</td>
-          <td class="py-3 px-3 text-right font-mono-num text-sky-300">${formatINR(fin.baseRevenue)}</td>
-          <td class="py-3 px-3 text-right font-mono-num text-amber-300">${formatINR(fin.cost)}</td>
-          <td class="py-3 px-3 text-right font-mono-num font-bold ${fin.netProfit < 0 ? 'text-rose-400' : 'text-emerald-400'}">${formatINR(fin.netProfit)}</td>
-        `;
-        tbody.appendChild(tr);
-      });
+          <td class="py-3 px-3"><span class="px-2 py-0.5 rounded text-[11px] font-semibold ${isPaid ? 'bg-emerald-500/15 text-emerald-300' : 'bg-amber-500/15 text-amber-300'}">${escapeHtml(e.paymentStatus)}</span></td>
+          <td class="py-3 px-3 text-right font-mono-num">${formatINR(f.baseRevenue)}</td>
+          <td class="py-3 px-3 text-right font-mono-num">${formatINR(f.cost)}</td>
+          <td class="py-3 px-3 text-right font-mono-num font-bold ${isPaid ? (f.netProfit < 0 ? 'text-rose-400' : 'text-emerald-400') : 'text-amber-300'}">${isPaid ? formatINR(f.netProfit) : 'Excluded'}</td>
+        </tr>`;
+      }).join('');
 
-      totalEl.textContent = formatINR(sumProfit);
-      emptyEl.classList.toggle('hidden', modelRows.length > 0);
-    }
-
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    function renderLedgerTable(filteredEntries) {
-      const tbody = document.getElementById('ledgerBody');
-      const emptyEl = document.getElementById('ledgerEmpty');
-
-      tbody.innerHTML = '';
-      filteredEntries.forEach(e => {
-        const fin = computeEntryFinancials(e.amountCharged, e.materialCost, e.gstEnabled, e.gstMode, e.gstRate);
-        const cleanPhone = (e.clientPhone || '').replace(/\D/g, '');
-        const waNumber = cleanPhone.length === 10 ? '91' + cleanPhone : cleanPhone;
-        const waText = encodeURIComponent(
-          `Namaste ${e.clientName || 'Customer'}, thank you for your order with 3D Printing Indore (${e.title}). Total Billed: ${formatINR(fin.totalBilled)}.`
-        );
-
-        const tr = document.createElement('tr');
-        tr.className = 'hover:bg-white/[0.025] transition';
-        tr.innerHTML = `
-          <td class="py-3 px-3 font-mono-num text-slate-300 whitespace-nowrap">${escapeHtml(e.date)}</td>
-          <td class="py-3 px-3 whitespace-nowrap">
-            <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white/[0.05] text-slate-200 border border-white/[0.08]">
-              ${escapeHtml(e.category)}
-            </span>
-          </td>
-          <td class="py-3 px-3">
-            <div class="font-semibold text-white">${escapeHtml(e.title)}</div>
-            ${e.modelName ? `<div class="text-[11px] text-indigo-300">Model: ${escapeHtml(e.modelName)}</div>` : ''}
-            ${e.notes ? `<div class="text-[11px] text-slate-400 truncate max-w-xs">${escapeHtml(e.notes)}</div>` : ''}
-          </td>
-          <td class="py-3 px-3">
-            <div class="text-slate-200">${escapeHtml(e.clientName || '—')}</div>
-            ${e.clientPhone ? `<div class="text-[11px] font-mono-num text-slate-400">${escapeHtml(e.clientPhone)}</div>` : ''}
-          </td>
-          <td class="py-3 px-3 text-right font-mono-num text-white">${formatINR(fin.baseRevenue)}</td>
-          <td class="py-3 px-3 text-right font-mono-num text-violet-300">${e.gstEnabled ? formatINR(fin.gstAmount) : '—'}</td>
-          <td class="py-3 px-3 text-right font-mono-num text-amber-300">${formatINR(fin.cost)}</td>
-          <td class="py-3 px-3 text-right font-mono-num font-bold ${fin.netProfit < 0 ? 'text-rose-400' : 'text-emerald-400'}">${formatINR(fin.netProfit)}</td>
+      document.getElementById('ledgerEmpty').classList.toggle('hidden', tableEntries.length > 0);
+      document.getElementById('ledgerBody').innerHTML = tableEntries.map(e => {
+        const f = computeEntryFinancials(e.amountCharged, e.materialCost, e.gstEnabled, e.gstMode, e.gstRate);
+        const isPaid = e.paymentStatus === 'Received';
+        return `<tr>
+          <td class="py-3 px-3 font-mono-num whitespace-nowrap">${escapeHtml(e.date)}</td>
+          <td class="py-3 px-3 whitespace-nowrap">${escapeHtml(e.category)}</td>
+          <td class="py-3 px-3"><div class="font-semibold text-white">${escapeHtml(e.title)}</div>${e.modelName ? `<div class="text-[11px] text-indigo-300">${escapeHtml(e.modelName)}</div>` : ''}</td>
+          <td class="py-3 px-3">${escapeHtml(e.clientName || '—')}</td>
+          <td class="py-3 px-3"><button type="button" onclick="updatePaymentStatus('${escapeHtml(e.id)}','${isPaid ? 'Pending' : 'Received'}')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border cursor-pointer ${isPaid ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30' : 'bg-amber-500/15 text-amber-300 border-amber-500/30'}">${escapeHtml(e.paymentStatus)}</button></td>
+          <td class="py-3 px-3 text-right font-mono-num">${formatINR(f.baseRevenue)}</td>
+          <td class="py-3 px-3 text-right font-mono-num text-violet-300">${e.gstEnabled ? formatINR(f.gstAmount) : '—'}</td>
+          <td class="py-3 px-3 text-right font-mono-num text-amber-300">${formatINR(f.cost)}</td>
+          <td class="py-3 px-3 text-right font-mono-num font-bold ${isPaid ? (f.netProfit < 0 ? 'text-rose-400' : 'text-emerald-400') : 'text-amber-300'}">${isPaid ? formatINR(f.netProfit) : 'Excluded'}</td>
           <td class="py-3 px-3 text-right whitespace-nowrap space-x-1.5">
-            ${waNumber ? `<a href="https://wa.me/${waNumber}?text=${waText}" target="_blank" rel="noopener" class="inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25 border border-emerald-500/25 transition">WhatsApp</a>` : ''}
-            <button type="button" onclick="openInvoice('${escapeHtml(e.id)}')" class="inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-indigo-500/15 text-indigo-300 hover:bg-indigo-500/25 border border-indigo-500/25 transition cursor-pointer">Invoice</button>
-            <button type="button" onclick="deleteEntry('${escapeHtml(e.id)}')" class="inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-rose-500/15 text-rose-300 hover:bg-rose-500/25 border border-rose-500/25 transition cursor-pointer">Delete</button>
+            <button type="button" onclick="openInvoice('${escapeHtml(e.id)}')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-500/25 cursor-pointer">Invoice</button>
+            <button type="button" onclick="deleteEntry('${escapeHtml(e.id)}')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-rose-500/15 text-rose-300 border border-rose-500/25 cursor-pointer">Delete</button>
           </td>
-        `;
-        tbody.appendChild(tr);
-      });
+        </tr>`;
+      }).join('');
 
-      emptyEl.classList.toggle('hidden', filteredEntries.length > 0);
+      renderCharts(periodEntries);
     }
 
     function openInvoice(id) {
-      const entry = entries.find(item => item.id === id);
-      if (!entry) return;
-      const fin = computeEntryFinancials(entry.amountCharged, entry.materialCost, entry.gstEnabled, entry.gstMode, entry.gstRate);
-
-      document.getElementById('invDate').textContent = `Date: ${entry.date}`;
-      document.getElementById('invCustomer').textContent = entry.clientName || 'Customer';
-      document.getElementById('invPhone').textContent = entry.clientPhone ? `Phone: ${entry.clientPhone}` : '';
-      document.getElementById('invCategory').textContent = entry.category;
-      document.getElementById('invId').textContent = `Ref: ${entry.id}`;
-      document.getElementById('invTitle').textContent = entry.title;
-      document.getElementById('invModel').textContent = entry.modelName ? `Model / Design: ${entry.modelName}` : '';
-      document.getElementById('invNotes').textContent = entry.notes || '';
-      document.getElementById('invBaseRev').textContent = formatINR(fin.baseRevenue);
-      document.getElementById('invTotal').textContent = formatINR(fin.totalBilled);
-
+      const e = entries.find(x => x.id === id);
+      if (!e) return;
+      const f = computeEntryFinancials(e.amountCharged, e.materialCost, e.gstEnabled, e.gstMode, e.gstRate);
+      document.getElementById('invDate').textContent = `Date: ${e.date}`;
+      document.getElementById('invCustomer').textContent = e.clientName || 'Customer';
+      document.getElementById('invPhone').textContent = e.clientPhone || '';
+      document.getElementById('invCategory').textContent = e.category;
+      document.getElementById('invId').textContent = `Ref: ${e.id}`;
+      document.getElementById('invTitle').textContent = e.title;
+      document.getElementById('invModel').textContent = e.modelName || '';
+      document.getElementById('invNotes').textContent = e.notes || '';
+      document.getElementById('invBaseRev').textContent = formatINR(f.baseRevenue);
+      document.getElementById('invTotal').textContent = formatINR(f.totalBilled);
       const gstRow = document.getElementById('invGstRow');
-      if (entry.gstEnabled && entry.gstRate > 0) {
-        gstRow.classList.remove('hidden'); gstRow.classList.add('flex');
-        document.getElementById('invGstLabel').textContent = `GST (${entry.gstRate}% — CGST + SGST)`;
-        document.getElementById('invGstAmt').textContent = formatINR(fin.gstAmount);
-      } else {
-        gstRow.classList.add('hidden'); gstRow.classList.remove('flex');
-      }
-
+      gstRow.classList.toggle('hidden', !e.gstEnabled);
+      gstRow.classList.toggle('flex', e.gstEnabled);
+      document.getElementById('invGstLabel').textContent = `GST (${e.gstRate}%)`;
+      document.getElementById('invGstAmt').textContent = formatINR(f.gstAmount);
       const modal = document.getElementById('invoiceModal');
       modal.classList.remove('hidden'); modal.classList.add('flex');
     }
@@ -1588,113 +1112,76 @@
     function renderCharts(periodEntries) {
       const monthAgg = {};
       entries.forEach(e => {
+        if (e.paymentStatus !== 'Received') return;
         const mk = getMonthKey(e.date);
         if (!mk) return;
-        if (!monthAgg[mk]) monthAgg[mk] = { rev: 0, cost: 0, profit: 0 };
         const f = computeEntryFinancials(e.amountCharged, e.materialCost, e.gstEnabled, e.gstMode, e.gstRate);
+        monthAgg[mk] = monthAgg[mk] || { rev: 0, cost: 0, profit: 0 };
         monthAgg[mk].rev += f.baseRevenue;
         monthAgg[mk].cost += f.cost;
         monthAgg[mk].profit += f.netProfit;
       });
-      const sortedKeys = Object.keys(monthAgg).sort();
-      const labels = sortedKeys.map(formatMonthLabel);
-
-      const trendCtx = document.getElementById('trendChart').getContext('2d');
+      const keys = Object.keys(monthAgg).sort();
       if (trendChartInstance) trendChartInstance.destroy();
-      trendChartInstance = new Chart(trendCtx, {
+      trendChartInstance = new Chart(document.getElementById('trendChart').getContext('2d'), {
         type: 'bar',
         data: {
-          labels,
+          labels: keys.map(formatMonthLabel),
           datasets: [
-            { label: 'Revenue', data: sortedKeys.map(k => monthAgg[k].rev), backgroundColor: 'rgba(56, 189, 248, 0.55)', borderColor: 'rgba(56, 189, 248, 0.95)', borderWidth: 1, borderRadius: 6 },
-            { label: 'Cost', data: sortedKeys.map(k => monthAgg[k].cost), backgroundColor: 'rgba(251, 191, 36, 0.55)', borderColor: 'rgba(251, 191, 36, 0.95)', borderWidth: 1, borderRadius: 6 },
-            { type: 'line', label: 'Net Profit', data: sortedKeys.map(k => monthAgg[k].profit), borderColor: '#34d399', backgroundColor: '#34d399', tension: 0.35, pointRadius: 4 }
+            { label: 'Received Rev', data: keys.map(k => monthAgg[k].rev), backgroundColor: 'rgba(56,189,248,0.55)' },
+            { label: 'Received Cost', data: keys.map(k => monthAgg[k].cost), backgroundColor: 'rgba(251,191,36,0.55)' },
+            { type: 'line', label: 'Net Profit', data: keys.map(k => monthAgg[k].profit), borderColor: '#34d399' }
           ]
         },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: { legend: { display: false } },
-          scales: {
-            x: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.04)' } },
-            y: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.06)' } }
-          }
-        }
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
       });
 
       const catAgg = {};
       periodEntries.forEach(e => {
+        if (e.paymentStatus !== 'Received') return;
         const f = computeEntryFinancials(e.amountCharged, e.materialCost, e.gstEnabled, e.gstMode, e.gstRate);
-        const val = f.baseRevenue > 0 ? f.baseRevenue : f.cost;
-        catAgg[e.category] = (catAgg[e.category] || 0) + val;
+        catAgg[e.category] = (catAgg[e.category] || 0) + f.baseRevenue;
       });
-      const catKeys = Object.keys(catAgg);
-      const palette = ['#6366f1', '#10b981', '#38bdf8', '#f59e0b', '#a855f7', '#f43f5e'];
-
-      const catCtx = document.getElementById('categoryChart').getContext('2d');
+      const catKeys = Object.keys(catAgg).filter(k => catAgg[k] > 0);
+      const colors = ['#6366f1','#10b981','#38bdf8','#f59e0b','#a855f7','#f43f5e'];
       if (categoryChartInstance) categoryChartInstance.destroy();
-      categoryChartInstance = new Chart(catCtx, {
+      categoryChartInstance = new Chart(document.getElementById('categoryChart').getContext('2d'), {
         type: 'doughnut',
         data: {
-          labels: catKeys.length ? catKeys : ['No Data'],
-          datasets: [{
-            data: catKeys.length ? catKeys.map(k => catAgg[k]) : [1],
-            backgroundColor: catKeys.length ? catKeys.map((_, idx) => palette[idx % palette.length]) : ['rgba(255,255,255,0.08)'],
-            borderWidth: 0
-          }]
+          labels: catKeys.length ? catKeys : ['No Paid Data'],
+          datasets: [{ data: catKeys.length ? catKeys.map(k => catAgg[k]) : [1], backgroundColor: colors, borderWidth: 0 }]
         },
         options: { responsive: true, maintainAspectRatio: false, cutout: '66%', plugins: { legend: { display: false } } }
       });
-
-      const legendEl = document.getElementById('categoryLegend');
-      legendEl.innerHTML = '';
-      catKeys.forEach((k, idx) => {
-        const color = palette[idx % palette.length];
-        const row = document.createElement('div');
-        row.className = 'flex items-center justify-between text-slate-300';
-        row.innerHTML = `
-          <span class="flex items-center gap-2 truncate"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${color}"></span><span class="truncate">${escapeHtml(k)}</span></span>
-          <span class="font-mono-num text-slate-200 ml-2">${formatINR(catAgg[k])}</span>
-        `;
-        legendEl.appendChild(row);
-      });
+      document.getElementById('categoryLegend').innerHTML = catKeys.length
+        ? catKeys.map((k, idx) => `<div class="flex items-center justify-between"><span class="flex items-center gap-2 text-slate-300"><span class="w-2.5 h-2.5 rounded-full" style="background:${colors[idx % colors.length]}"></span>${escapeHtml(k)}</span><span class="font-mono-num text-slate-200">${formatINR(catAgg[k])}</span></div>`).join('')
+        : '<div class="text-slate-500">No received category revenue yet.</div>';
     }
 
     function exportCSV() {
-      if (!entries.length) { showToast('No records to export'); return; }
-      const headers = ['ID','Date','Category','Title','ModelName','Customer','Phone','BaseRevenue','GSTEnabled','GSTMode','GSTRate','GSTAmount','TotalBilled','MaterialCost','NetProfit','Notes'];
+      if (!entries.length) { showToast('No records'); return; }
+      const headers = ['ID','Date','Category','Title','ModelName','Customer','Phone','BaseRevenue','GSTEnabled','GSTAmount','TotalBilled','MaterialCost','NetProfit','PaymentStatus','Notes'];
       const rows = entries.map(e => {
         const f = computeEntryFinancials(e.amountCharged, e.materialCost, e.gstEnabled, e.gstMode, e.gstRate);
+        const profitVal = e.paymentStatus === 'Received' ? f.netProfit.toFixed(2) : '0.00';
         return [
-          e.id, e.date, e.category, e.title, e.modelName || '', e.clientName || '', e.clientPhone || '',
-          f.baseRevenue.toFixed(2), e.gstEnabled ? 'Yes' : 'No', e.gstMode || '', e.gstRate || 0,
-          f.gstAmount.toFixed(2), f.totalBilled.toFixed(2), f.cost.toFixed(2), f.netProfit.toFixed(2), e.notes || ''
-        ].map(val => `"${String(val).replace(/"/g, '""')}"`).join(',');
+          e.id, e.date, e.category, e.title, e.modelName, e.clientName, e.clientPhone,
+          f.baseRevenue.toFixed(2), e.gstEnabled ? 'Yes' : 'No', f.gstAmount.toFixed(2),
+          f.totalBilled.toFixed(2), f.cost.toFixed(2), profitVal, e.paymentStatus, e.notes
+        ].map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',');
       });
-
-      const csvContent = [headers.join(','), ...rows].join('\n');
-      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const blob = new Blob([[headers.join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `3d-printing-indore-ledger-${getLocalTodayISO()}.csv`;
+      a.download = `ledger-v3-${getLocalTodayISO()}.csv`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast('CSV exported');
-    }
-
-    function renderAll() {
-      populateMonthFilter();
-      const periodEntries = getPeriodFilteredEntries();
-      const tableEntries = getTableFilteredEntries(periodEntries);
-      renderKPIs(periodEntries);
-      renderModelSalesSection(periodEntries);
-      renderLedgerTable(tableEntries);
-      renderCharts(periodEntries);
     }
 
     document.addEventListener('DOMContentLoaded', async () => {
       setWorkDateToToday();
+      document.getElementById('workTitle').value = CATEGORY_TITLES['3D Print Order'];
       updateLiveReceipt();
       renderAll();
 
@@ -1703,18 +1190,26 @@
         return;
       }
 
+      if (!authListenerSubscribed) {
+        authListenerSubscribed = true;
+        supabaseClient.auth.onAuthStateChange(async (event, session) => {
+          if (event === 'SIGNED_OUT') {
+            currentUser = null;
+            entries = [];
+            renderAll();
+            document.getElementById('authModal').classList.remove('hidden');
+          } else if (session?.user && (!currentUser || currentUser.id !== session.user.id)) {
+            currentUser = session.user;
+            await onAuthenticated();
+          }
+        });
+      }
+
       const { data: { session } } = await supabaseClient.auth.getSession();
       if (session?.user) {
         currentUser = session.user;
         await onAuthenticated();
       }
-
-      supabaseClient.auth.onAuthStateChange((_event, session) => {
-        if (session?.user) {
-          currentUser = session.user;
-          document.getElementById('authModal').classList.add('hidden');
-        }
-      });
     });
   </script>
 </body>
